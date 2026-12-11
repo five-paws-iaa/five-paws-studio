@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>青莲逆天诀 · 东方水墨修仙割草</title>
+  <link rel="icon" href="./assets/media/fc980b77571c41311f96db63282cd3caef978f7f200b68273ad440242bf66dd4.svg">
+  
+<link rel="stylesheet" href="./assets/game.min.css"></head>
+<body>
+  <div id="stage-shell" class="stage-shell">
+    <canvas id="game" aria-label="青莲逆天诀主画布"></canvas>
+
+    
+    <div id="home-layer" class="ui-layer">
+      
+      <header class="top-bar">
+        <div class="player-badge" id="btn-open-realm-top">
+          <span class="realm-tag" id="ui-realm-tag">炼气初期</span>
+          <div class="power-line">战力 <strong id="ui-power">0</strong></div>
+        </div>
+        <div class="res-pills">
+          <span class="res-pill" title="灵石">💠 <b id="ui-stones">0</b></span>
+          <span class="res-pill" title="仙玉">💎 <b id="ui-jade">0</b></span>
+          <span class="res-pill" title="体力">⚡ <b id="ui-stamina">30</b></span>
+          <button type="button" id="mute" class="icon-mini" aria-label="声音开关">🔊</button>
+        </div>
+      </header>
+
+      
+      <div id="guide-bar" class="guide-bar" aria-live="polite">
+        <span class="guide-badge">系统指引</span>
+        <span id="guide-text">太古逆天系统已觉醒！先领首日神剑，或点击下方「出征历练」御剑斩妖！</span>
+      </div>
+
+      
+      <aside class="side-rail left-rail">
+        <button type="button" class="rail-btn" data-modal="seven-day" id="btn-seven-day">
+          <span class="rail-ico">🎁</span>
+          <span class="rail-lbl">七日豪礼</span>
+          <i class="red-dot" id="dot-seven-day"></i>
+        </button>
+        <button type="button" class="rail-btn" data-modal="quests" id="btn-quests">
+          <span class="rail-ico">📜</span>
+          <span class="rail-lbl">逆天目标</span>
+          <i class="red-dot" id="dot-quest"></i>
+        </button>
+        <button type="button" class="rail-btn" data-modal="patrol" id="btn-patrol">
+          <span class="rail-ico">⏳</span>
+          <span class="rail-lbl">宗门巡逻</span>
+          <i class="red-dot" id="dot-patrol"></i>
+        </button>
+        <button type="button" class="rail-btn" data-modal="codex" id="btn-codex">
+          <span class="rail-ico">📖</span>
+          <span class="rail-lbl">仙录图鉴</span>
+          <i class="red-dot" id="dot-codex"></i>
+        </button>
+      </aside>
+
+      
+      <aside class="side-rail right-rail">
+        <button type="button" class="rail-btn" data-tab="arts" id="btn-quick-break">
+          <span class="rail-ico">⚡</span>
+          <span class="rail-lbl">渡劫突破</span>
+          <i class="red-dot" id="dot-break"></i>
+        </button>
+        <button type="button" class="rail-btn" data-tab="market" id="btn-quick-gacha">
+          <span class="rail-ico">🏮</span>
+          <span class="rail-lbl">天道寻宝</span>
+        </button>
+      </aside>
+
+      
+      <main id="home-main" class="home-main">
+        
+        <section id="tab-home" class="tab-panel active home-hero-footer">
+          <div class="stage-scroll-card">
+            <div class="stage-scroll-head">
+              <button type="button" class="stage-arrow" id="btn-prev-stage" aria-label="上一关">◀</button>
+              <div class="stage-meta">
+                <div class="stage-num" id="ui-stage-num">第 1 关 · 青云外门</div>
+                <div class="stage-name" id="ui-stage-name">测灵石阶</div>
+                <div class="stage-tags">
+                  <span class="tag-mod" id="ui-stage-mod">灵气充沛</span>
+                  <span class="tag-req" id="ui-stage-req">推荐战力 120</span>
+                  <span class="tag-stars" id="ui-stage-stars">☆☆☆</span>
+                </div>
+              </div>
+              <button type="button" class="stage-arrow" id="btn-next-stage" aria-label="下一关">▶</button>
+            </div>
+            <div class="stage-actions">
+              <button type="button" id="start" class="btn-primary-cta">
+                <span class="cta-title">⚔️ 出征历练</span>
+                <span class="cta-sub">单手御剑 · 自动斩妖</span>
+              </button>
+              <button type="button" id="btn-sweep" class="btn-sweep hidden">扫荡</button>
+            </div>
+          </div>
+        </section>
+
+        
+        <section id="tab-equip" class="tab-panel drawer-panel"></section>
+        
+        <section id="tab-arts" class="tab-panel drawer-panel"></section>
+        
+        <section id="tab-world" class="tab-panel drawer-panel"></section>
+        
+        <section id="tab-market" class="tab-panel drawer-panel"></section>
+      </main>
+
+      
+      <nav class="bottom-nav" aria-label="主功能导航">
+        <button type="button" class="nav-btn active" data-tab="home"><span class="nav-ico">⛰️</span><span>修行</span></button>
+        <button type="button" class="nav-btn" data-tab="equip"><span class="nav-ico">⚔️</span><span>法宝</span><i class="red-dot" id="dot-equip"></i></button>
+        <button type="button" class="nav-btn" data-tab="arts"><span class="nav-ico">☯️</span><span>功法</span><i class="red-dot" id="dot-arts"></i></button>
+        <button type="button" class="nav-btn" data-tab="world"><span class="nav-ico">🗺️</span><span>仙域</span></button>
+        <button type="button" class="nav-btn" data-tab="market"><span class="nav-ico">🏮</span><span>坊市</span></button>
+      </nav>
+    </div>
+
+    
+    <div id="battle-layer" class="ui-layer hidden">
+      <header class="battle-hud">
+        <div class="battle-hud-left">
+          <div class="b-stage-row">
+            <span id="b-stage-title">第1关 · 测灵石阶</span>
+            <span id="b-timer">00:00</span>
+          </div>
+          <div class="xp-bar-wrap">
+            <div id="b-xp-fill" class="xp-bar-fill"></div>
+            <span id="b-lv-text" class="xp-lv-text">Lv.1</span>
+          </div>
+          <div class="b-stats-row">
+            <span>斩妖 <b id="b-kills">0</b></span>
+            <span id="b-combo-wrap" class="combo-pill hidden">连斩 <b id="b-combo">0</b></span>
+            <button type="button" id="b-speed" class="b-mini-btn">1x</button>
+            <button type="button" id="b-pause" class="b-mini-btn">暂停</button>
+          </div>
+        </div>
+      </header>
+
+      
+      <div id="boss-bar" class="boss-bar hidden">
+        <div class="boss-name-row"><span id="boss-name">妖王</span><span id="boss-hp-text">100%</span></div>
+        <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
+      </div>
+
+      
+      <div id="battle-banner" class="battle-banner hidden"></div>
+
+      
+      <div id="battle-skills-bar" class="battle-skills-bar"></div>
+
+      
+      <div id="battle-hint" class="battle-hint">👆 单手拖动任意处走位 · 自动御剑斩妖</div>
+    </div>
+
+    
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-card" class="modal-card"></div>
+    </div>
+
+    
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  
+
+
+<script type="module" src="./assets/game.min.js"></script></body></html>
