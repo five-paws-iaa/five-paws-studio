@@ -6,50 +6,211 @@
   
 <link rel="stylesheet" href="./assets/game.min.css"></head>
 <body>
+  
+  <svg class="svg-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff0bd"></stop><stop offset="55%" stop-color="#e2b458"></stop><stop offset="100%" stop-color="#9e6d22"></stop>
+      </linearGradient>
+      <linearGradient id="g-jade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b8fff1"></stop><stop offset="55%" stop-color="#45d1bc"></stop><stop offset="100%" stop-color="#147068"></stop>
+      </linearGradient>
+      <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f26b6b"></stop><stop offset="60%" stop-color="#c9353b"></stop><stop offset="100%" stop-color="#7c161b"></stop>
+      </linearGradient>
+    </defs>
+
+    
+    <symbol id="ico-stone" viewBox="0 0 24 24">
+      <polygon points="12,2 20,9 16,22 8,22 4,9" fill="url(#g-jade)" stroke="#ffe8ad" stroke-width="1.3" stroke-linejoin="round"></polygon>
+      <polyline points="4,9 12,12 20,9" fill="none" stroke="#e9fffb" stroke-width="1.1" opacity="0.8"></polyline>
+      <line x1="12" y1="2" x2="12" y2="22" stroke="#e9fffb" stroke-width="1" opacity="0.65"></line>
+    </symbol>
+
+    
+    <symbol id="ico-jade" viewBox="0 0 24 24">
+      <path d="M12 2 L19 7 L19 17 L12 22 L5 17 L5 7 Z" fill="url(#g-gold)" stroke="#fff3c4" stroke-width="1.2"></path>
+      <path d="M12 5.5 C14.6 8.5 14.6 15.5 12 18.5 C9.4 15.5 9.4 8.5 12 5.5 Z" fill="url(#g-jade)" stroke="#123033" stroke-width="0.9"></path>
+      <circle cx="12" cy="12" r="2" fill="#fff7da"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-stamina" viewBox="0 0 24 24">
+      <path d="M13 2 L5.5 13 H11.5 L10 22 L18.5 10.5 H12.5 Z" fill="url(#g-gold)" stroke="#fff3c4" stroke-width="1.1" stroke-linejoin="round"></path>
+    </symbol>
+
+    
+    <symbol id="ico-sound-on" viewBox="0 0 24 24">
+      <path d="M4 9.5 H8.2 L13.5 5 V19 L8.2 14.5 H4 Z" fill="url(#g-gold)" stroke="#fff3c4" stroke-width="1.1" stroke-linejoin="round"></path>
+      <path d="M16.5 8.5 C18.3 10.3 18.3 13.7 16.5 15.5" fill="none" stroke="#66e8d2" stroke-width="1.7" stroke-linecap="round"></path>
+      <path d="M19.2 6 C22 9.2 22 14.8 19.2 18" fill="none" stroke="#ffe8ad" stroke-width="1.5" stroke-linecap="round"></path>
+    </symbol>
+
+    
+    <symbol id="ico-sound-off" viewBox="0 0 24 24">
+      <path d="M4 9.5 H8.2 L13.5 5 V19 L8.2 14.5 H4 Z" fill="#6f8084" stroke="#b9c8ca" stroke-width="1.1" stroke-linejoin="round"></path>
+      <line x1="16" y1="9" x2="21" y2="15" stroke="#e8585e" stroke-width="1.9" stroke-linecap="round"></line>
+      <line x1="21" y1="9" x2="16" y2="15" stroke="#e8585e" stroke-width="1.9" stroke-linecap="round"></line>
+    </symbol>
+
+    
+    <symbol id="ico-gift" viewBox="0 0 24 24">
+      <rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="url(#g-red)" stroke="url(#g-gold)" stroke-width="1.4"></rect>
+      <rect x="2.5" y="6" width="19" height="4" rx="1.2" fill="url(#g-gold)" stroke="#5c390c" stroke-width="0.9"></rect>
+      <rect x="10.4" y="6" width="3.2" height="14.5" fill="url(#g-gold)"></rect>
+      <path d="M12 6 C9.5 2.5 6 3 7.5 6 M12 6 C14.5 2.5 18 3 16.5 6" fill="none" stroke="#ffe8ad" stroke-width="1.5" stroke-linecap="round"></path>
+    </symbol>
+
+    
+    <symbol id="ico-scroll" viewBox="0 0 24 24">
+      <rect x="5" y="4" width="14" height="16" rx="1.5" fill="#efe2c2" stroke="url(#g-gold)" stroke-width="1.4"></rect>
+      <rect x="3" y="3" width="18" height="3" rx="1.4" fill="url(#g-gold)"></rect>
+      <rect x="3" y="18" width="18" height="3" rx="1.4" fill="url(#g-gold)"></rect>
+      <line x1="8.5" y1="9.5" x2="15.5" y2="9.5" stroke="#5c3c1e" stroke-width="1.4" stroke-linecap="round"></line>
+      <line x1="8.5" y1="12.8" x2="15.5" y2="12.8" stroke="#5c3c1e" stroke-width="1.4" stroke-linecap="round"></line>
+      <circle cx="15" cy="15.6" r="1.4" fill="#c9353b"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-patrol" viewBox="0 0 24 24">
+      <path d="M6 4 H18 M6 20 H18" stroke="url(#g-gold)" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M7.5 4.5 C7.5 9.5 11.2 10.5 11.2 12 C11.2 13.5 7.5 14.5 7.5 19.5 H16.5 C16.5 14.5 12.8 13.5 12.8 12 C12.8 10.5 16.5 9.5 16.5 4.5 Z" fill="rgba(102,232,210,0.22)" stroke="url(#g-gold)" stroke-width="1.3"></path>
+      <path d="M9.5 18.5 H14.5 L12 15 Z" fill="url(#g-jade)"></path>
+    </symbol>
+
+    
+    <symbol id="ico-codex" viewBox="0 0 24 24">
+      <rect x="4.5" y="3" width="15" height="18" rx="2" fill="#183942" stroke="url(#g-gold)" stroke-width="1.4"></rect>
+      <line x1="8" y1="3.5" x2="8" y2="20.5" stroke="url(#g-gold)" stroke-width="1.3"></line>
+      <rect x="10.5" y="6.5" width="6.2" height="9" rx="1" fill="#efe2c2" stroke="#c9353b" stroke-width="0.9"></rect>
+      <line x1="13.6" y1="8.2" x2="13.6" y2="13.8" stroke="#5c281c" stroke-width="1.2"></line>
+    </symbol>
+
+    
+    <symbol id="ico-break" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.2" fill="rgba(201,53,59,0.28)" stroke="url(#g-gold)" stroke-width="1.4"></circle>
+      <path d="M13.2 4.5 L7.5 12.6 H11.8 L10.6 19.5 L16.8 11.2 H12.4 Z" fill="url(#g-gold)" stroke="#fff5cc" stroke-width="0.8" stroke-linejoin="round"></path>
+    </symbol>
+
+    
+    <symbol id="ico-lantern" viewBox="0 0 24 24">
+      <line x1="12" y1="2" x2="12" y2="5" stroke="url(#g-gold)" stroke-width="1.6"></line>
+      <rect x="8.5" y="4.5" width="7" height="2.2" rx="0.8" fill="url(#g-gold)"></rect>
+      <rect x="6" y="6.7" width="12" height="10.6" rx="5.2" fill="url(#g-red)" stroke="url(#g-gold)" stroke-width="1.3"></rect>
+      <line x1="12" y1="6.7" x2="12" y2="17.3" stroke="#ffe8ad" stroke-width="1" opacity="0.75"></line>
+      <rect x="8.5" y="17.3" width="7" height="2" rx="0.8" fill="url(#g-gold)"></rect>
+      <line x1="12" y1="19.3" x2="12" y2="22" stroke="#e2b458" stroke-width="1.5" stroke-linecap="round"></line>
+    </symbol>
+
+    
+    <symbol id="ico-peak" viewBox="0 0 24 24">
+      <path d="M2.5 19 L9.5 6.5 L14 13.5 L16.8 9.8 L21.5 19 Z" fill="url(#g-jade)" stroke="url(#g-gold)" stroke-width="1.3" stroke-linejoin="round"></path>
+      <path d="M4 19 H20" stroke="#ffe8ad" stroke-width="1.4" stroke-linecap="round"></path>
+      <circle cx="17.5" cy="5.5" r="2" fill="url(#g-red)"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-sword" viewBox="0 0 24 24">
+      <path d="M5 19 L17.5 4.5 L19.5 6.5 L7 21 Z" fill="url(#g-jade)" stroke="#fff4cc" stroke-width="1.1" stroke-linejoin="round"></path>
+      <path d="M19 19 L6.5 4.5 L4.5 6.5 L17 21 Z" fill="url(#g-gold)" stroke="#fff4cc" stroke-width="1.1" stroke-linejoin="round"></path>
+      <circle cx="12" cy="12.5" r="2.2" fill="url(#g-red)" stroke="#ffe8ad" stroke-width="1"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-taiji" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.2" fill="#102127" stroke="url(#g-gold)" stroke-width="1.5"></circle>
+      <path d="M12 2.8 A9.2 9.2 0 0 1 12 21.2 A4.6 4.6 0 0 1 12 12 A4.6 4.6 0 0 0 12 2.8 Z" fill="url(#g-gold)"></path>
+      <circle cx="12" cy="7.4" r="1.5" fill="#102127"></circle>
+      <circle cx="12" cy="16.6" r="1.5" fill="#ffe8ad"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-map" viewBox="0 0 24 24">
+      <polygon points="3,6 9,4 15,6 21,4 21,18 15,20 9,18 3,20" fill="rgba(102,232,210,0.22)" stroke="url(#g-gold)" stroke-width="1.4" stroke-linejoin="round"></polygon>
+      <line x1="9" y1="4.5" x2="9" y2="17.8" stroke="url(#g-gold)" stroke-width="1.1"></line>
+      <line x1="15" y1="6.2" x2="15" y2="19.5" stroke="url(#g-gold)" stroke-width="1.1"></line>
+      <circle cx="12" cy="11.5" r="1.8" fill="url(#g-red)"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-arrow-l" viewBox="0 0 24 24">
+      <path d="M15.5 4.5 L8 12 L15.5 19.5" fill="none" stroke="url(#g-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="16.5" cy="12" r="1.6" fill="#66e8d2"></circle>
+    </symbol>
+    <symbol id="ico-arrow-r" viewBox="0 0 24 24">
+      <path d="M8.5 4.5 L16 12 L8.5 19.5" fill="none" stroke="url(#g-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="7.5" cy="12" r="1.6" fill="#66e8d2"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-touch" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="url(#g-gold)" stroke-width="1.4" stroke-dasharray="4 2.5"></circle>
+      <circle cx="12" cy="12" r="3.4" fill="url(#g-jade)" stroke="#fff4cc" stroke-width="1"></circle>
+    </symbol>
+
+    
+    <symbol id="ico-skill-fire" viewBox="0 0 24 24">
+      <path d="M12 2.5 C16.5 7 19 10.8 18 15.5 C17.3 18.8 14.8 21 12 21 C9.2 21 6.7 18.8 6 15.5 C5 11.2 8.2 7.5 12 2.5 Z" fill="url(#g-red)" stroke="#ffe8ad" stroke-width="1.2"></path>
+      <path d="M12 10.5 C14 13 14.5 16.5 12 18.5 C9.5 16.5 10 13 12 10.5 Z" fill="#ffe8ad"></path>
+    </symbol>
+    <symbol id="ico-skill-frost" viewBox="0 0 24 24">
+      <path d="M12 3 V21 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5" stroke="#9ff7ff" stroke-width="1.8" stroke-linecap="round"></path>
+      <circle cx="12" cy="12" r="3" fill="url(#g-jade)" stroke="#fff" stroke-width="1"></circle>
+    </symbol>
+    <symbol id="ico-skill-vine" viewBox="0 0 24 24">
+      <path d="M5 19 C7 12 12 11 19 5" fill="none" stroke="url(#g-jade)" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M9 13 C6 11 6 8 9.5 8 C11.5 8 11.5 11 9 13 Z" fill="url(#g-jade)" stroke="#ffe8ad" stroke-width="0.9"></path>
+      <path d="M14.5 9.5 C18 9.5 19.5 12.5 16.5 14.5 C14.5 14.5 13.5 11.5 14.5 9.5 Z" fill="#b48cff" stroke="#ffe8ad" stroke-width="0.9"></path>
+    </symbol>
+  </svg>
+
   <div id="stage-shell" class="stage-shell">
     <canvas id="game" aria-label="青莲逆天诀主画布"></canvas>
 
     
     <div id="home-layer" class="ui-layer">
-      
       <header class="top-bar">
-        <div class="player-badge" id="btn-open-realm-top">
-          <span class="realm-tag" id="ui-realm-tag">炼气初期</span>
-          <div class="power-line">战力 <strong id="ui-power">0</strong></div>
+        <div class="top-row-main">
+          <div class="player-badge" id="btn-open-realm-top">
+            <span class="realm-tag" id="ui-realm-tag">炼气初期</span>
+            <div class="power-line">战力 <strong id="ui-power">0</strong></div>
+          </div>
+          <button type="button" id="mute" class="icon-mini" aria-label="声音开关">
+            <svg class="ui-ico"><use href="#ico-sound-on"></use></svg>
+          </button>
         </div>
         <div class="res-pills">
-          <span class="res-pill" title="灵石">💠 <b id="ui-stones">0</b></span>
-          <span class="res-pill" title="仙玉">💎 <b id="ui-jade">0</b></span>
-          <span class="res-pill" title="体力">⚡ <b id="ui-stamina">30</b></span>
-          <button type="button" id="mute" class="icon-mini" aria-label="声音开关">🔊</button>
+          <span class="res-pill" title="灵石"><svg class="ui-ico sm"><use href="#ico-stone"></use></svg><b id="ui-stones">0</b></span>
+          <span class="res-pill" title="仙玉"><svg class="ui-ico sm"><use href="#ico-jade"></use></svg><b id="ui-jade">0</b></span>
+          <span class="res-pill" title="体力"><svg class="ui-ico sm"><use href="#ico-stamina"></use></svg><b id="ui-stamina">30</b></span>
         </div>
       </header>
 
       
       <div id="guide-bar" class="guide-bar" aria-live="polite">
-        <span class="guide-badge">系统指引</span>
+        <span class="guide-badge">天机指引</span>
         <span id="guide-text">太古逆天系统已觉醒！先领首日神剑，或点击下方「出征历练」御剑斩妖！</span>
       </div>
 
       
       <aside class="side-rail left-rail">
         <button type="button" class="rail-btn" data-modal="seven-day" id="btn-seven-day">
-          <span class="rail-ico">🎁</span>
+          <span class="rail-ico"><svg class="ui-ico md"><use href="#ico-gift"></use></svg></span>
           <span class="rail-lbl">七日豪礼</span>
           <i class="red-dot" id="dot-seven-day"></i>
         </button>
         <button type="button" class="rail-btn" data-modal="quests" id="btn-quests">
-          <span class="rail-ico">📜</span>
+          <span class="rail-ico"><svg class="ui-ico md"><use href="#ico-scroll"></use></svg></span>
           <span class="rail-lbl">逆天目标</span>
           <i class="red-dot" id="dot-quest"></i>
         </button>
         <button type="button" class="rail-btn" data-modal="patrol" id="btn-patrol">
-          <span class="rail-ico">⏳</span>
+          <span class="rail-ico"><svg class="ui-ico md"><use href="#ico-patrol"></use></svg></span>
           <span class="rail-lbl">宗门巡逻</span>
           <i class="red-dot" id="dot-patrol"></i>
         </button>
         <button type="button" class="rail-btn" data-modal="codex" id="btn-codex">
-          <span class="rail-ico">📖</span>
+          <span class="rail-ico"><svg class="ui-ico md"><use href="#ico-codex"></use></svg></span>
           <span class="rail-lbl">仙录图鉴</span>
           <i class="red-dot" id="dot-codex"></i>
         </button>
@@ -58,12 +219,12 @@
       
       <aside class="side-rail right-rail">
         <button type="button" class="rail-btn" data-tab="arts" id="btn-quick-break">
-          <span class="rail-ico">⚡</span>
+          <span class="rail-ico"><svg class="ui-ico md"><use href="#ico-break"></use></svg></span>
           <span class="rail-lbl">渡劫突破</span>
           <i class="red-dot" id="dot-break"></i>
         </button>
         <button type="button" class="rail-btn" data-tab="market" id="btn-quick-gacha">
-          <span class="rail-ico">🏮</span>
+          <span class="rail-ico"><svg class="ui-ico md"><use href="#ico-lantern"></use></svg></span>
           <span class="rail-lbl">天道寻宝</span>
         </button>
       </aside>
@@ -74,7 +235,7 @@
         <section id="tab-home" class="tab-panel active home-hero-footer">
           <div class="stage-scroll-card">
             <div class="stage-scroll-head">
-              <button type="button" class="stage-arrow" id="btn-prev-stage" aria-label="上一关">◀</button>
+              <button type="button" class="stage-arrow" id="btn-prev-stage" aria-label="上一关"><svg class="ui-ico"><use href="#ico-arrow-l"></use></svg></button>
               <div class="stage-meta">
                 <div class="stage-num" id="ui-stage-num">第 1 关 · 青云外门</div>
                 <div class="stage-name" id="ui-stage-name">测灵石阶</div>
@@ -84,11 +245,11 @@
                   <span class="tag-stars" id="ui-stage-stars">☆☆☆</span>
                 </div>
               </div>
-              <button type="button" class="stage-arrow" id="btn-next-stage" aria-label="下一关">▶</button>
+              <button type="button" class="stage-arrow" id="btn-next-stage" aria-label="下一关"><svg class="ui-ico"><use href="#ico-arrow-r"></use></svg></button>
             </div>
             <div class="stage-actions">
               <button type="button" id="start" class="btn-primary-cta">
-                <span class="cta-title">⚔️ 出征历练</span>
+                <span class="cta-title"><svg class="ui-ico cta-ico"><use href="#ico-sword"></use></svg>出征历练</span>
                 <span class="cta-sub">单手御剑 · 自动斩妖</span>
               </button>
               <button type="button" id="btn-sweep" class="btn-sweep hidden">扫荡</button>
@@ -108,11 +269,11 @@
 
       
       <nav class="bottom-nav" aria-label="主功能导航">
-        <button type="button" class="nav-btn active" data-tab="home"><span class="nav-ico">⛰️</span><span>修行</span></button>
-        <button type="button" class="nav-btn" data-tab="equip"><span class="nav-ico">⚔️</span><span>法宝</span><i class="red-dot" id="dot-equip"></i></button>
-        <button type="button" class="nav-btn" data-tab="arts"><span class="nav-ico">☯️</span><span>功法</span><i class="red-dot" id="dot-arts"></i></button>
-        <button type="button" class="nav-btn" data-tab="world"><span class="nav-ico">🗺️</span><span>仙域</span></button>
-        <button type="button" class="nav-btn" data-tab="market"><span class="nav-ico">🏮</span><span>坊市</span></button>
+        <button type="button" class="nav-btn active" data-tab="home"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-peak"></use></svg></span><span>修行</span></button>
+        <button type="button" class="nav-btn" data-tab="equip"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-sword"></use></svg></span><span>法宝</span><i class="red-dot" id="dot-equip"></i></button>
+        <button type="button" class="nav-btn" data-tab="arts"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-taiji"></use></svg></span><span>功法</span><i class="red-dot" id="dot-arts"></i></button>
+        <button type="button" class="nav-btn" data-tab="world"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-map"></use></svg></span><span>仙域</span></button>
+        <button type="button" class="nav-btn" data-tab="market"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-lantern"></use></svg></span><span>坊市</span></button>
       </nav>
     </div>
 
@@ -150,7 +311,7 @@
       <div id="battle-skills-bar" class="battle-skills-bar"></div>
 
       
-      <div id="battle-hint" class="battle-hint">👆 单手拖动任意处走位 · 自动御剑斩妖</div>
+      <div id="battle-hint" class="battle-hint"><svg class="ui-ico sm"><use href="#ico-touch"></use></svg>单手拖动任意处走位 · 自动御剑斩妖</div>
     </div>
 
     
