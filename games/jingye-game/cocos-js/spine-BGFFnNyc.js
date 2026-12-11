@@ -1,0 +1,1 @@
+var n=Object.defineProperty;var t=(e,s)=>n(e,"name",{value:s,configurable:!0});System.register([],(function(e){"use strict";return{execute:t(function(){e("default","assets/spine-CC34fKUR.wasm")},"execute")}}));
