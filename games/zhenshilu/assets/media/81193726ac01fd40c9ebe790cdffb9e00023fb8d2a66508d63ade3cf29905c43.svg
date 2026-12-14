@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 160">
+  
+  <polygon points="36,12 92,12 108,48 96,148 32,148 20,48" fill="#23191e" stroke="#100a0e" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="44,24 84,24 94,52 84,136 44,136 34,52" fill="#3a272e" stroke="#140c10" stroke-width="3.5" stroke-linejoin="round"/>
+  
+  <polygon points="48,30 80,30 88,54 80,130 48,130 40,54" fill="none" stroke="#c99538" stroke-width="2" opacity="0.75"/>
+  
+  <g transform="translate(64, 72) rotate(-6)">
+    <rect x="-12" y="-26" width="24" height="52" rx="2" fill="#f2c94c" stroke="#140c10" stroke-width="3"/>
+    <path d="M0 -18 L0 18 M-7 -8 L7 -4 M-7 4 L7 8" stroke="#c82824" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

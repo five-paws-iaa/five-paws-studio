@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g transform="rotate(45 32 32)">
+    <polygon points="32,4 38,38 32,44 26,38" fill="#f0c060" stroke="#140e12" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="32" y1="10" x2="32" y2="38" stroke="#fff4cc" stroke-width="2"/>
+    <rect x="22" y="38" width="20" height="6" rx="2" fill="#d99426" stroke="#140e12" stroke-width="2.5"/>
+    <rect x="29" y="44" width="6" height="14" rx="2" fill="#c82824" stroke="#140e12" stroke-width="2.5"/>
+  </g>
+</svg>

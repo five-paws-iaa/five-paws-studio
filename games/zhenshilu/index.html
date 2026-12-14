@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>镇尸录 · 茅山道术×命运牌组割草</title>
+  <link rel="icon" href="./assets/media/a0dec58ac7ca42dcfdf13c8aafcc9336013e2e6dc9916a5a47ee9c413e58ff85.svg">
+  
+<link rel="stylesheet" href="./assets/game.min.css"></head>
+<body>
+  
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="ig-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff2bd"></stop><stop offset="55%" stop-color="#e5b34c"></stop><stop offset="100%" stop-color="#8c5a18"></stop>
+      </linearGradient>
+      <linearGradient id="ig-jade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b8fff0"></stop><stop offset="55%" stop-color="#42d4ba"></stop><stop offset="100%" stop-color="#146b62"></stop>
+      </linearGradient>
+      <linearGradient id="ig-red" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff6666"></stop><stop offset="55%" stop-color="#c92434"></stop><stop offset="100%" stop-color="#6e0e18"></stop>
+      </linearGradient>
+    </defs>
+    <symbol id="ico-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="url(#ig-gold)" stroke="#1b110c" stroke-width="1.6"></circle>
+      <rect x="9" y="9" width="6" height="6" fill="#1e1310" stroke="#9e6d1c" stroke-width="1.2"></rect>
+    </symbol>
+    <symbol id="ico-jade" viewBox="0 0 24 24">
+      <polygon points="12,2 20,8 17,21 7,21 4,8" fill="url(#ig-jade)" stroke="#fff0b8" stroke-width="1.4"></polygon>
+      <circle cx="12" cy="12" r="2.6" fill="#e8fffb"></circle>
+    </symbol>
+    <symbol id="ico-sound-on" viewBox="0 0 24 24">
+      <path d="M4 9.5 H8 L13.5 5 V19 L8 14.5 H4 Z" fill="url(#ig-gold)" stroke="#1a100c" stroke-width="1.2"></path>
+      <path d="M16.5 8.5 C18.5 10.5 18.5 13.5 16.5 15.5 M19.2 6 C22 9.2 22 14.8 19.2 18" fill="none" stroke="#ffd966" stroke-width="1.7" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ico-sound-off" viewBox="0 0 24 24">
+      <path d="M4 9.5 H8 L13.5 5 V19 L8 14.5 H4 Z" fill="#6f7882" stroke="#1a100c" stroke-width="1.2"></path>
+      <path d="M16 9 L21 15 M21 9 L16 15" stroke="#ff5252" stroke-width="2" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ico-deck" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="12" height="16" rx="2" fill="url(#ig-red)" stroke="url(#ig-gold)" stroke-width="1.4"></rect>
+      <rect x="8.5" y="2.5" width="11.5" height="16" rx="2" fill="#f5cf5e" stroke="#1c110c" stroke-width="1.3"></rect>
+      <path d="M14.2 6 V15 M11 9.5 L17.5 11" stroke="#b82026" stroke-width="1.6" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ico-forge" viewBox="0 0 24 24">
+      <polygon points="12,2 16,13 12,17 8,13" fill="url(#ig-gold)" stroke="#1a100c" stroke-width="1.3"></polygon>
+      <rect x="7" y="14" width="10" height="3" rx="1" fill="url(#ig-red)" stroke="#1a100c" stroke-width="1.1"></rect>
+      <rect x="10.5" y="17" width="3" height="5" fill="#d9a13b"></rect>
+    </symbol>
+    <symbol id="ico-talent" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="#1e2433" stroke="url(#ig-gold)" stroke-width="1.6"></circle>
+      <path d="M12 2.8 A9.2 9.2 0 0 1 12 21.2 A4.6 4.6 0 0 1 12 12 A4.6 4.6 0 0 0 12 2.8 Z" fill="url(#ig-gold)"></path>
+      <circle cx="12" cy="7.4" r="1.6" fill="#1e2433"></circle><circle cx="12" cy="16.6" r="1.6" fill="url(#ig-gold)"></circle>
+    </symbol>
+    <symbol id="ico-gift" viewBox="0 0 24 24">
+      <rect x="3.5" y="9" width="17" height="11.5" rx="2" fill="url(#ig-red)" stroke="url(#ig-gold)" stroke-width="1.4"></rect>
+      <rect x="2.5" y="6" width="19" height="4" rx="1" fill="url(#ig-gold)"></rect>
+      <rect x="10.4" y="6" width="3.2" height="14.5" fill="url(#ig-gold)"></rect>
+    </symbol>
+    <symbol id="ico-map" viewBox="0 0 24 24">
+      <path d="M3 5.5 L9 3.5 L15 5.5 L21 3.5 V18.5 L15 20.5 L9 18.5 L3 20.5 Z" fill="#2c2420" stroke="url(#ig-gold)" stroke-width="1.5" stroke-linejoin="round"></path>
+      <line x1="9" y1="3.5" x2="9" y2="18.5" stroke="url(#ig-gold)" stroke-width="1.2"></line>
+      <line x1="15" y1="5.5" x2="15" y2="20.5" stroke="url(#ig-gold)" stroke-width="1.2"></line>
+    </symbol>
+    <symbol id="ico-codex" viewBox="0 0 24 24">
+      <rect x="4.5" y="3" width="15" height="18" rx="2" fill="#2b1820" stroke="url(#ig-gold)" stroke-width="1.5"></rect>
+      <line x1="8" y1="3.5" x2="8" y2="20.5" stroke="url(#ig-gold)" stroke-width="1.3"></line>
+      <rect x="10.5" y="6.5" width="6" height="9" rx="1" fill="#f5e3be" stroke="#c92434" stroke-width="1"></rect>
+    </symbol>
+    <symbol id="ico-pause" viewBox="0 0 24 24">
+      <rect x="6" y="5" width="4.5" height="14" rx="1.2" fill="url(#ig-gold)" stroke="#140c0c" stroke-width="1.2"></rect>
+      <rect x="13.5" y="5" width="4.5" height="14" rx="1.2" fill="url(#ig-gold)" stroke="#140c0c" stroke-width="1.2"></rect>
+    </symbol>
+    <symbol id="ico-ad" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="3" fill="url(#ig-red)" stroke="url(#ig-gold)" stroke-width="1.5"></rect>
+      <polygon points="10,8.5 16.5,12 10,15.5" fill="#fff2bd"></polygon>
+    </symbol>
+  </svg>
+
+  <div id="game" class="phone-frame">
+    
+    <section id="view-lobby" class="view active">
+      <div class="lobby-bg">
+        <img src="./assets/media/d8399767e15c05d289b8bcb569f0cee699028916ec0754d12e62e4043fb5297d.svg" alt="镇尸录封面" class="lobby-cover-img">
+        <div class="lobby-vignette"></div>
+      </div>
+
+      
+      <header class="top-bar">
+        <div class="res-pill"><svg class="ico"><use href="#ico-coin"></use></svg><span id="ui-coins">260</span></div>
+        <div class="res-pill"><svg class="ico"><use href="#ico-jade"></use></svg><span id="ui-jade">45</span></div>
+        <button id="btn-sound" class="icon-btn" title="音效开关"><svg class="ico"><use id="ico-sound-use" href="#ico-sound-on"></use></svg></button>
+      </header>
+
+      
+      <div class="title-plaque">
+        <div class="title-seal">茅山正统 · 民俗志怪</div>
+        <h1 class="game-title">镇尸录</h1>
+        <p class="game-sub">冥途掌柜发牌 · 单手执剑斩群尸</p>
+      </div>
+
+      
+      <div id="guide-bar" class="guide-banner">
+        <span class="guide-dot"></span>
+        <span id="guide-text">新手指引：点击「启程镇煞」，先抽一张命途奇遇牌，再单手拖动摇杆斩杀尸王！</span>
+      </div>
+
+      
+      <div class="side-actions left">
+        <button class="side-btn" data-open="patrol"><svg class="ico"><use href="#ico-coin"></use></svg><span>巡夜礼</span></button>
+        <button class="side-btn" data-open="achievements"><svg class="ico"><use href="#ico-deck"></use></svg><span>悬赏录</span></button>
+      </div>
+
+      
+      <div class="side-actions">
+        <button class="side-btn" data-open="seven-day"><svg class="ico"><use href="#ico-gift"></use></svg><span>七日礼</span></button>
+        <button class="side-btn" data-open="endgame"><svg class="ico"><use href="#ico-talent"></use></svg><span>轮回劫</span></button>
+        <button class="side-btn" data-open="codex"><svg class="ico"><use href="#ico-codex"></use></svg><span>志怪录</span></button>
+        <button class="side-btn" id="btn-ad-coins"><svg class="ico"><use href="#ico-ad"></use></svg><span>赠铜钱</span></button>
+      </div>
+
+      
+      <div class="lobby-center">
+        <div class="hero-stage-card">
+          <img id="lobby-hero-img" src="./assets/media/791daaeb5d2e9a97d361ba517d5ea41b148241bea87a89b15f039e4b562af472.svg" alt="当前道士" class="lobby-hero-sprite">
+          <div class="hero-stage-meta">
+            <div id="lobby-hero-name" class="hero-name">林九 · 茅山道士</div>
+            <div id="lobby-stage-badge" class="stage-badge">第1关 · 荒村义庄 · 第1夜</div>
+          </div>
+          <button class="mini-btn" data-open="stages">换关</button>
+        </div>
+
+        <div class="mode-row three-col">
+          <button id="btn-mode-story" class="mode-pill active">百关命途</button>
+          <button id="btn-mode-daily" class="mode-pill">每日悬赏</button>
+          <button id="btn-mode-endless" class="mode-pill">血月无尽</button>
+        </div>
+        <button id="start" class="primary-seal-btn">
+          <span class="btn-main-txt">启程镇煞</span>
+          <span class="btn-sub-txt">10大志怪场景 · 100关命途</span>
+        </button>
+      </div>
+
+      
+      <nav class="bottom-nav">
+        <button class="nav-btn" data-open="heroes"><svg class="ico"><use href="#ico-talent"></use></svg><span>道门</span></button>
+        <button class="nav-btn" data-open="deck"><svg class="ico"><use href="#ico-deck"></use></svg><span>命途牌</span></button>
+        <button class="nav-btn" data-open="forge"><svg class="ico"><use href="#ico-forge"></use></svg><span>法器库</span></button>
+        <button class="nav-btn" data-open="talents"><svg class="ico"><use href="#ico-talent"></use></svg><span>道行</span></button>
+        <button class="nav-btn" data-open="stages"><svg class="ico"><use href="#ico-map"></use></svg><span>百关图</span></button>
+      </nav>
+    </section>
+
+    
+    <section id="view-battle" class="view">
+      <canvas id="game-canvas"></canvas>
+
+      
+      <div class="battle-hud">
+        <div class="hud-row">
+          <div class="hud-stage-pill" id="hud-stage">第1夜 · 荒村义庄</div>
+          <div class="hud-timer" id="hud-timer">00:00</div>
+          <button id="btn-pause" class="icon-btn small"><svg class="ico"><use href="#ico-pause"></use></svg></button>
+        </div>
+        <div class="exp-bar-wrap">
+          <div id="hud-exp-fill" class="exp-bar-fill"></div>
+          <span id="hud-level" class="exp-label">道行 Lv.1</span>
+        </div>
+        <div class="hud-stats-row">
+          <span>斩煞 <strong id="hud-kills">0</strong> <em id="hud-combo" class="combo-tag hidden">0连斩</em></span>
+          <span><svg class="ico xs"><use href="#ico-coin"></use></svg><strong id="hud-coins">0</strong></span>
+          <span id="hud-weapons-mini">桃木剑</span>
+        </div>
+        
+        <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+          <div id="boss-bar-name" class="boss-name">千年旱魃尸王</div>
+          <div class="boss-track"><div id="boss-bar-fill" class="boss-fill"></div></div>
+        </div>
+      </div>
+
+      
+      <div id="battle-banner" class="battle-banner hidden"></div>
+
+      
+      <div id="touch-hint" class="touch-hint">单手拖动走位 · 右下角可释放踏罡闪避与镇魂绝技</div>
+
+      
+      <div class="battle-skills">
+        <button id="btn-dash" class="skill-orb-btn">
+          <span class="skill-label">踏罡</span>
+          <span id="dash-cd" class="skill-sub">就绪</span>
+        </button>
+        <button id="btn-ult" class="skill-orb-btn ult">
+          <span class="skill-label">绝技</span>
+          <span id="ult-pct" class="skill-sub">35%</span>
+        </button>
+      </div>
+    </section>
+
+    
+    <div id="modal-encounter" class="modal-backdrop hidden">
+      <div class="scroll-modal encounter-modal">
+        <div class="dealer-header">
+          <img src="./assets/media/fea16d05064bd90757e60a2a2002e50fbe9a2716f2a1e7e7cb6e32f1adfdb80e.svg" alt="冥途掌柜" class="dealer-img">
+          <div class="dealer-caption" id="enc-dealer-line">「冥途掌柜轻摇折扇，为你翻开今日命途……」</div>
+        </div>
+        <div class="enc-card-box">
+          <img id="enc-card-art" src="./assets/media/eaec0e612e73a388e162667d8f654b3f09bac81fd7acad9820d530680d0eea5f.svg" alt="奇遇插画" class="enc-art">
+          <h3 id="enc-title" class="plaque-title">义庄开棺验煞</h3>
+          <p id="enc-desc" class="enc-desc"></p>
+        </div>
+        
+        <div id="enc-choices" class="enc-choices"></div>
+        
+        <div id="enc-gambit" class="gambit-zone hidden">
+          <div class="gambit-title">天命四签已洗牌 · 请任选一签定吉凶</div>
+          <div id="gambit-cards" class="gambit-grid"></div>
+        </div>
+        <div id="enc-result" class="enc-result hidden">
+          <p id="enc-result-text"></p>
+          <button id="btn-enc-continue" class="primary-seal-btn compact">继续前行</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="modal-levelup" class="modal-backdrop hidden">
+      <div class="scroll-modal">
+        <h3 id="lvl-title" class="plaque-title">道行精进 · 敕选法器</h3>
+        <div id="lvl-cards" class="upgrade-list"></div>
+        <button id="btn-reroll-ad" class="ad-btn"><svg class="ico xs"><use href="#ico-ad"></use></svg> 免费换一批（激励道符）</button>
+      </div>
+    </div>
+
+    
+    <div id="modal-pause" class="modal-backdrop hidden">
+      <div class="scroll-modal compact-modal">
+        <h3 class="plaque-title">暂歇调息 · 战局构筑</h3>
+        <div id="pause-build-stats" class="res-summary" style="margin-bottom:8px;font-size:12px"></div>
+        <div class="modal-btn-col">
+          <button id="btn-resume" class="primary-seal-btn compact">继续斩尸</button>
+          <button id="btn-quit-run" class="ghost-btn">撤回道观</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-result" class="modal-backdrop hidden">
+      <div class="scroll-modal compact-modal">
+        <h3 id="res-title" class="plaque-title">镇煞成功</h3>
+        <div id="res-summary" class="res-summary"></div>
+        <div class="modal-btn-col">
+          <button id="btn-ad-revive" class="ad-btn hidden"><svg class="ico xs"><use href="#ico-ad"></use></svg> 天师借命原地满血复活</button>
+          <button id="btn-ad-double" class="ad-btn hidden"><svg class="ico xs"><use href="#ico-ad"></use></svg> 领取双倍功德铜钱</button>
+          <button id="btn-res-next" class="primary-seal-btn compact">返回道观</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="modal-drawer" class="modal-backdrop hidden">
+      <div class="scroll-modal drawer-modal">
+        <div class="drawer-head">
+          <h3 id="drawer-title" class="plaque-title">百关镇尸图</h3>
+          <button id="btn-close-drawer" class="close-seal-btn">✕</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+<script type="module" src="./assets/game.min.js"></script></body></html>

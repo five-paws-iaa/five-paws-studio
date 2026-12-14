@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="qingRobe" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#334c6b"/>
+      <stop offset="70%" stop-color="#19283e"/>
+      <stop offset="100%" stop-color="#0d1522"/>
+    </radialGradient>
+  </defs>
+  
+  <rect x="26" y="16" width="16" height="44" rx="7" fill="#1e314a" stroke="#120c12" stroke-width="4"/>
+  <rect x="86" y="16" width="16" height="44" rx="7" fill="#1e314a" stroke="#120c12" stroke-width="4"/>
+  
+  <circle cx="34" cy="18" r="7" fill="#89a19d" stroke="#120c12" stroke-width="3"/>
+  <circle cx="94" cy="18" r="7" fill="#89a19d" stroke="#120c12" stroke-width="3"/>
+  
+  <path d="M24 72 C22 50 36 40 64 40 C92 40 106 50 104 72 C100 94 84 104 64 104 C44 104 28 94 24 72 Z" fill="url(#qingRobe)" stroke="#120c12" stroke-width="4.5"/>
+  <rect x="52" y="76" width="24" height="16" rx="2" fill="#d9a13b" stroke="#120c12" stroke-width="2.5"/>
+  
+  <circle cx="64" cy="58" r="24" fill="#191b24" stroke="#120c12" stroke-width="4.5"/>
+  <circle cx="64" cy="58" r="15" fill="#9c2228" stroke="#120c12" stroke-width="3"/>
+  <circle cx="64" cy="58" r="5.5" fill="#f0c450" stroke="#120c12" stroke-width="2.2"/>
+  
+  <g transform="translate(64, 30)">
+    <rect x="-8" y="-12" width="16" height="22" rx="1.5" fill="#f7d254" stroke="#120c12" stroke-width="3"/>
+    <path d="M0 -8 L0 6 M-4 -3 L4 0" stroke="#c82824" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>
