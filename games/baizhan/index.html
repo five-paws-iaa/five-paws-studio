@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>百战 · 中国古代军团战争</title>
+  <link rel="icon" href="./assets/media/4e8513fa573d7b8b037d768fa5db18aca5c9bc39319a218c5300870c216acfe8.png" type="image/png">
+  
+<link rel="stylesheet" href="./assets/game.min.css"></head>
+<body>
+  <div id="viewport-bg">
+    <div id="stage-shell">
+      <canvas id="game-canvas" width="720" height="1280"></canvas>
+
+      
+      <div id="battle-hud" class="hud hidden">
+        <div class="hud-top-left">
+          <div class="hud-stage-row">
+            <span id="hud-stage-name" class="badge-stage">第1关 · 函谷关隘</span>
+            <span id="hud-timer" class="badge-timer">01:08</span>
+          </div>
+          <div class="hud-stats-row">
+            <span class="stat-pill">⚔️ <b id="hud-legion">4/72</b></span>
+            <span class="stat-pill">🪙 <b id="hud-coins">0</b></span>
+            <span class="stat-pill">💀 <b id="hud-kills">0</b></span>
+          </div>
+          <div class="xp-bar-wrap">
+            <span id="hud-lv" class="xp-lv">Lv.1</span>
+            <div class="xp-track"><div id="hud-xp-fill" class="xp-fill"></div></div>
+          </div>
+          <div id="hud-objective" class="hud-objective">野战破阵进度 0%</div>
+          <div id="hud-synergies" class="synergy-row"></div>
+        </div>
+
+        
+        <div class="hud-quick-tools">
+          <button type="button" id="btn-mute" class="icon-btn" title="音效开关">🔊</button>
+          <button type="button" id="btn-pause" class="icon-btn" title="暂停">⏸</button>
+        </div>
+
+        
+        <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+          <div id="boss-name" class="boss-name">敌将降临</div>
+          <div class="boss-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
+        </div>
+
+        
+        <div id="tutorial-banner" class="tutorial-banner hidden">
+          <span id="tutorial-text">单指滑动屏幕，率领玄甲军团迎击敌军！</span>
+        </div>
+
+        
+        <div class="hud-bottom-bar">
+          <div class="formation-grid">
+            <button type="button" class="form-btn active" data-form="turtle">
+              <span class="f-key">1</span>
+              <img class="f-icon-img" src="./assets/media/6a35521415d962be37e21a50925dabb554ef09753823008e92546a06426653b7.png" alt="圆盾阵">
+              <span class="f-name">圆盾阵</span>
+            </button>
+            <button type="button" class="form-btn" data-form="wedge">
+              <span class="f-key">2</span>
+              <img class="f-icon-img" src="./assets/media/4f2aa7ade61b967e0d1c4c075a7167fe9431c88685b3e827a3c92176cc11fa15.png" alt="锋矢阵">
+              <span class="f-name">锋矢阵</span>
+            </button>
+            <button type="button" class="form-btn" data-form="echelon">
+              <span class="f-key">3</span>
+              <img class="f-icon-img" src="./assets/media/9537e16c8627355d0b795dfec8f404a171ff7f4f6a4fda7b9f614186d9935218.png" alt="雁行阵">
+              <span class="f-name">雁行阵</span>
+            </button>
+            <button type="button" class="form-btn" data-form="crane">
+              <span class="f-key">4</span>
+              <img class="f-icon-img" src="./assets/media/09b08f4ca740598ad2ab87d04c8c0e0c8ad76929c2119542a8f87dbde0d54e3e.png" alt="鹤翼阵">
+              <span class="f-name">鹤翼阵</span>
+            </button>
+          </div>
+          <button type="button" id="btn-skill" class="skill-btn">
+            <span class="skill-title" id="skill-btn-name">横扫千军</span>
+            <span class="skill-cd" id="skill-btn-cd">就绪</span>
+          </button>
+        </div>
+      </div>
+
+      
+      <div id="title-overlay" class="overlay">
+        <div class="title-top-bar">
+          <div class="currency-pill">🪙 <span id="meta-coins">220</span></div>
+          <div class="currency-pill">🏅 <span id="meta-merit">0</span></div>
+          <div class="currency-pill rank-pill" id="meta-rank">官印·伍长</div>
+        </div>
+
+        <div class="title-emblem">
+          <div class="seal-tag">原创中式像素军团战争</div>
+          <h1 class="game-title">百 战</h1>
+          <p class="game-subtitle">十方古战场 · 百关征伐 · 铁血军阵</p>
+          <div id="asset-load-bar" class="asset-load-bar">
+            <span id="asset-load-text">加载像素军阵资产...</span>
+            <div class="xp-track"><div id="asset-load-fill" class="xp-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="stage-preview-card">
+          <div class="preview-header">
+            <span id="home-chapter-tag" class="chapter-pill">第一章 · 函谷关隘</span>
+            <span id="home-progress-tag" class="progress-pill">进度 1/100</span>
+          </div>
+          <div id="home-stage-title" class="preview-title">第1关 · 函谷关隘·前哨探马</div>
+          <div id="home-stage-desc" class="preview-desc">敌军情报：关东义军与铁甲守军 · 关底敌将：镇关都尉·庞德海</div>
+          <div class="preview-general-row">
+            <div class="preview-general-info">
+              <img id="home-general-portrait" class="portrait-mini" src="./assets/media/8f9e430e4209436eeceb47505346a206419e3ad11bc9aa51efb1497599975120.png" alt="主将头像">
+              <span>出征主将：<b id="home-general-name">镇北骠骑将军·霍云</b></span>
+            </div>
+            <button type="button" id="btn-quality" class="mini-btn">画质：高</button>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <div class="start-row">
+            <button type="button" id="start" class="btn-primary-war">擂 鼓 出 征</button>
+            <button type="button" id="btn-start-endless" class="btn-endless-war">🔥 无尽演武</button>
+          </div>
+          <div class="nav-tabs nav-tabs-4">
+            <button type="button" id="btn-open-camp" class="btn-secondary-war">⛺ 大营</button>
+            <button type="button" id="btn-open-generals" class="btn-secondary-war">⚔️ 点将</button>
+            <button type="button" id="btn-open-levels" class="btn-secondary-war">🗺️ 舆图</button>
+            <button type="button" id="btn-open-honors" class="btn-secondary-war">🏅 功勋<span id="honors-dot" class="red-dot hidden"></span></button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="levelup-modal" class="modal hidden">
+        <div class="modal-panel">
+          <div class="modal-header">
+            <div class="modal-badge">军团晋升 · 虎符征兵</div>
+            <h2 id="levelup-title">选择军令扩编军团</h2>
+          </div>
+          <div id="recruit-cards" class="recruit-cards"></div>
+          <div class="modal-footer-row">
+            <button type="button" id="btn-reroll-ad" class="btn-iaa">🎬 观礼军书 · 刷新军令</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="result-modal" class="modal hidden">
+        <div class="modal-panel result-panel">
+          <div id="result-badge" class="modal-badge">大获全胜</div>
+          <h2 id="result-title">凯旋班师</h2>
+          <p id="result-sub" class="result-sub">函谷关隘·前哨探马 已平定</p>
+          <div class="result-stats">
+            <div class="r-stat"><span>斩杀敌军</span><b id="res-kills">0</b></div>
+            <div class="r-stat"><span>军团规模</span><b id="res-legion">0</b></div>
+            <div class="r-stat"><span>缴获军饷</span><b id="res-coins">+0</b></div>
+            <div class="r-stat"><span>获得战功</span><b id="res-merit">+0</b></div>
+          </div>
+          <div id="result-dps-panel" class="dps-panel hidden">
+            <div class="section-label" style="text-align:left">本战军团战功榜（输出占比）</div>
+            <div id="result-dps-list" class="dps-list"></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" id="btn-revive-ad" class="btn-iaa hidden">🎬 重整旗鼓 · 满血复活继续战</button>
+            <button type="button" id="btn-double-ad" class="btn-iaa hidden">🎬 双倍军饷 · 额外领取奖励</button>
+            <button type="button" id="btn-next-level" class="btn-primary-war">再战下一关</button>
+            <div class="nav-tabs">
+              <button type="button" id="btn-result-camp" class="btn-secondary-war">返回大营强化</button>
+              <button type="button" id="btn-result-retry" class="btn-secondary-war">重新挑战</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="pause-modal" class="modal hidden">
+        <div class="modal-panel compact-panel">
+          <h2>军务暂歇</h2>
+          <div class="codex-box">
+            <div class="codex-title">兵种克制（+38% 伤害）</div>
+            <div class="codex-line">• 长矛克骑兵/重盾 · 骑兵克弓弩/步兵</div>
+            <div class="codex-line">• 重盾抗弓弩/冲锋 · 连弩破重甲/Boss</div>
+            <div class="codex-title" style="margin-top:6px">四大军阵战术</div>
+            <div class="codex-line">• 圆盾(-42%伤) · 锋矢(+30%攻/+18%速)</div>
+            <div class="codex-line">• 雁行(+34%攻速/+22%射程) · 鹤翼(+26%暴击)</div>
+          </div>
+          <button type="button" id="btn-resume" class="btn-primary-war">继续征战</button>
+          <button type="button" id="btn-quit-battle" class="btn-secondary-war">撤回中军大营</button>
+        </div>
+      </div>
+
+      
+      <div id="camp-modal" class="modal hidden">
+        <div class="modal-panel tall-panel">
+          <div class="panel-top-row">
+            <h2>⛺ 中军大营</h2>
+            <span class="currency-pill">🪙 <b id="camp-coins">0</b></span>
+            <button type="button" class="close-btn" data-close="camp-modal">✕</button>
+          </div>
+          <p class="panel-hint">建设永久军营设施，大幅增强所有战役的初始军团与战力</p>
+          <div id="camp-list" class="scroll-list"></div>
+          <button type="button" id="btn-camp-supply-ad" class="btn-iaa">🎬 征调粮草 · 免费领取 300 铜钱</button>
+        </div>
+      </div>
+
+      
+      <div id="generals-modal" class="modal hidden">
+        <div class="modal-panel tall-panel">
+          <div class="panel-top-row">
+            <h2>⚔️ 点将台与军械</h2>
+            <span class="currency-pill">🪙 <b id="gen-coins">0</b></span>
+            <button type="button" class="close-btn" data-close="generals-modal">✕</button>
+          </div>
+          <div class="section-label">统兵名将</div>
+          <div id="generals-list" class="scroll-list compact-list"></div>
+          <div class="section-label">神兵宝甲（全军生效）</div>
+          <div id="equip-list" class="equip-grid"></div>
+        </div>
+      </div>
+
+      
+      <div id="levels-modal" class="modal hidden">
+        <div class="modal-panel tall-panel">
+          <div class="panel-top-row">
+            <h2>🗺️ 百战舆图 · 100关</h2>
+            <button type="button" class="close-btn" data-close="levels-modal">✕</button>
+          </div>
+          <div id="cycle-bar" class="cycle-bar">
+            <div>
+              <b id="cycle-label" style="color:#f0c44d">第1周目·平乱</b>
+              <div id="cycle-affix" class="item-desc">通关第100关后开启无限周目轮回</div>
+            </div>
+            <button type="button" id="btn-next-cycle" class="action-chip" disabled="">开启下周目</button>
+          </div>
+          <div id="biome-tabs" class="biome-tabs"></div>
+          <div id="biome-banner" class="biome-banner"></div>
+          <div id="level-grid" class="level-grid"></div>
+        </div>
+      </div>
+
+      
+      <div id="honors-modal" class="modal hidden">
+        <div class="modal-panel tall-panel">
+          <div class="panel-top-row">
+            <h2>🏅 官职 · 试炼 · 功勋</h2>
+            <button type="button" class="close-btn" data-close="honors-modal">✕</button>
+          </div>
+          <div id="rank-card" class="honor-card"></div>
+          <div id="daily-trial-card" class="honor-card trial-card"></div>
+          <div class="section-label">百战功勋成就（10项）</div>
+          <div id="achievements-list" class="scroll-list"></div>
+        </div>
+      </div>
+
+      
+      <div id="ad-sim-modal" class="modal hidden">
+        <div class="modal-panel compact-panel">
+          <div class="modal-badge">IAA 激励广告接口（本地试玩模拟）</div>
+          <h2 id="ad-sim-title">正在播放军需激励视频...</h2>
+          <div class="ad-countdown" id="ad-sim-countdown">3</div>
+          <p class="muted-text">正式上线接入微信/抖音/OpenGame SDK 后自动替换为真实激励视频</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+<script type="module" src="./assets/game.min.js"></script></body></html>
