@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" fill="none" stroke="#e6bc72" stroke-linejoin="round" stroke-width="1.7">
+ <defs><path id="c" d="M3 26V5Q3 3 5 3H26M8 26V18H15V10H10V14H21V8H26M6 7L9 4 12 7 9 10Z M14 25Q23 24 24 15Q16 16 14 25Z"/><path id="e" d="M0 3H44M0 8H44"/></defs>
+ <g transform="rotate(0 48 48)"><use href="#c"/><use href="#e" x="26"/></g>
+ <g transform="rotate(90 48 48)"><use href="#c"/><use href="#e" x="26"/></g>
+ <g transform="rotate(180 48 48)"><use href="#c"/><use href="#e" x="26"/></g>
+ <g transform="rotate(270 48 48)"><use href="#c"/><use href="#e" x="26"/></g>
+</svg>
