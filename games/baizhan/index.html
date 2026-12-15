@@ -197,6 +197,14 @@
       <div id="pause-modal" class="modal hidden">
         <div class="modal-panel compact-panel">
           <h2>军务暂歇</h2>
+          <div class="mix-controls">
+            <button type="button" id="music-toggle" class="mini-btn">音乐</button>
+            <input type="range" id="music-volume" aria-label="音乐音量" min="0" max="100">
+            <output for="music-volume" id="music-value"></output>
+            <button type="button" id="effects-toggle" class="mini-btn">音效</button>
+            <input type="range" id="effects-volume" aria-label="音效音量" min="0" max="100">
+            <output for="effects-volume" id="effects-value"></output>
+          </div>
           <div class="codex-box">
             <div class="codex-title">兵种克制（+38% 伤害）</div>
             <div class="codex-line">• 长矛克骑兵/重盾 · 骑兵克弓弩/步兵</div>
