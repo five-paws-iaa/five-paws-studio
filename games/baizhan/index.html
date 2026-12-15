@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#140d0a">
@@ -58,7 +58,7 @@
               <img class="f-icon-img" src="./assets/media/6a35521415d962be37e21a50925dabb554ef09753823008e92546a06426653b7.png" alt="圆盾阵">
               <span class="f-name">圆盾阵</span>
             </button>
-            <button type="button" class="form-btn" data-form="wedge">
+            <button type="button" id="form-wedge" class="form-btn" data-form="wedge">
               <span class="f-key">2</span>
               <img class="f-icon-img" src="./assets/media/4f2aa7ade61b967e0d1c4c075a7167fe9431c88685b3e827a3c92176cc11fa15.png" alt="锋矢阵">
               <span class="f-name">锋矢阵</span>
@@ -107,6 +107,7 @@
         </div>
 
         <div class="stage-preview-card">
+          <small id="save-notice" hidden="">当前预览无法保存进度，刷新后将重置</small>
           <div class="preview-header">
             <span id="home-chapter-tag" class="chapter-pill">第1周目·平乱 · 第1章</span>
             <span id="home-progress-tag" class="progress-pill">进度 1/100</span>
@@ -166,7 +167,7 @@
         <div class="modal-panel result-panel">
           <div id="result-badge" class="modal-badge">大获全胜</div>
           <h2 id="result-title">凯旋班师</h2>
-          <div id="defeat-boss-hook" class="boss-hook-banner hidden">仅差一步！敌将仅剩 12% 血量！</div>
+          <div id="defeat-boss-hook" class="boss-hook-banner hidden">重整军团再战</div>
           <p id="result-sub" class="result-sub">函谷关隘·前哨探马 已平定</p>
           <div class="result-stats">
             <div class="r-stat"><span>斩杀敌军</span><b id="res-kills">0</b></div>
@@ -180,7 +181,7 @@
           </div>
           <div class="result-actions">
             <button type="button" id="btn-revive-ad" class="btn-iaa hidden"><img class="ui-ico" src="./assets/media/65e1bbfd2851a980ad753ccdddf77369fb37feccadf0b924875a5fb6affaa634.png" alt="援军"> 召唤精锐援军 + 全军回血强攻（攻击×2）</button>
-            <button type="button" id="btn-revenge-power" class="btn-revenge hidden"><img class="ui-ico" src="./assets/media/8b95620cb5ba453a9c7b5422f100b4b30a217f0fe01a2590c090aba2a90fb550.png" alt="强化"> 一键变强（+30%战力）· 强化/试炼复仇碾压</button>
+            <button type="button" id="btn-revenge-power" class="btn-revenge hidden"><img class="ui-ico" src="./assets/media/8b95620cb5ba453a9c7b5422f100b4b30a217f0fe01a2590c090aba2a90fb550.png" alt="强化"> 前往强化或试炼</button>
             <button type="button" id="btn-double-ad" class="btn-iaa hidden"><img class="ui-ico" src="./assets/media/65e1bbfd2851a980ad753ccdddf77369fb37feccadf0b924875a5fb6affaa634.png" alt="双倍"> 双倍军饷 · 额外领取奖励</button>
             <button type="button" id="btn-next-level" class="btn-primary-war">再战下一关</button>
             <div class="nav-tabs">
