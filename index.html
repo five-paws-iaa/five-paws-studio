@@ -2,27 +2,28 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="小花的姐夫游戏工作室（Five Paws Studio）官方网站——专注原创独立游戏研发，涵盖东方水墨修仙割草《青莲逆天诀》、末日生存撤离《末日余烬》、暗夜冒险《荆夜：漫漫长夜》，打开网页即点即玩。">
-  <meta name="theme-color" content="#0f1117">
-  <title>小花的姐夫游戏工作室 | Five Paws Studio — 原创独立游戏官网</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="小花的姐夫游戏工作室（Five Paws Studio）官方网站——专注原创独立游戏研发，涵盖《青莲逆天诀》《镇尸录》《百战》《末日余烬》《荆夜：漫漫长夜》，网页即点即玩，同步上架 TapTap。">
+  <meta name="theme-color" content="#08090d">
+  <title>小花的姐夫游戏工作室 | FIVE PAWS STUDIO — 原创独立游戏厂牌</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <style>
     :root {
-      --bg: #0e1016;
-      --bg-elev: #151923;
-      --bg-card: #1a1f2c;
-      --surface-warm: #faf7f2;
-      --text: #f3f4f8;
-      --text-muted: #9ca5b8;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --red: #e03c31;
-      --gold: #f0b932;
-      --blue: #2f7ae5;
-      --green: #2ea663;
+      --bg: #08090d;
+      --bg-elev: #101219;
+      --bg-card: #131620;
+      --text: #f5f2eb;
+      --text-soft: #c7c3b8;
+      --text-muted: #8a8e9c;
+      --gold: #e5b869;
+      --gold-soft: rgba(229, 184, 105, 0.16);
+      --accent: #3dd6b5;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(229, 184, 105, 0.24);
       --radius: 18px;
-      --shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -31,28 +32,39 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.65;
+      font-family: var(--font-sans);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; }
     img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
 
     .wrap {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding-left: max(28px, env(safe-area-inset-left, 0px));
+      padding-right: max(28px, env(safe-area-inset-right, 0px));
     }
 
     /* Header */
     .site-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 40;
-      background: rgba(14, 16, 22, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: linear-gradient(180deg, rgba(8, 9, 13, 0.86) 0%, rgba(8, 9, 13, 0.35) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(8, 9, 13, 0.94);
+      border-bottom-color: var(--border-gold);
     }
     .header-inner {
       display: flex;
@@ -68,10 +80,10 @@
       text-decoration: none;
     }
     .brand img {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
     }
     .brand-text {
       display: flex;
@@ -81,11 +93,12 @@
     .brand-title {
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
+      color: var(--text);
     }
     .brand-sub {
-      font-size: 11px;
-      letter-spacing: 2px;
+      font-size: 10px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 700;
@@ -93,263 +106,293 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--text-soft);
     }
     .nav-links a {
       text-decoration: none;
       font-weight: 500;
       transition: color 0.18s ease;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .nav-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(229, 184, 105, 0.12);
+    }
     .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 9px 18px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--red), #b9241b);
-      color: #fff !important;
-      font-weight: 700 !important;
+      background: linear-gradient(135deg, #f0c97a 0%, #c98e3a 100%);
+      color: #161108;
+      text-decoration: none;
+      font-weight: 800;
       font-size: 13px;
-      box-shadow: 0 8px 22px rgba(224, 60, 49, 0.35);
+      box-shadow: 0 8px 24px rgba(229, 184, 105, 0.28);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .nav-cta:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(224, 60, 49, 0.48);
+      box-shadow: 0 12px 30px rgba(229, 184, 105, 0.42);
     }
 
-    /* Hero + Featured Interactive Spotlight */
+    /* Full-bleed Cinematic Hero */
     .hero {
       position: relative;
+      min-height: 760px;
+      height: min(94vh, 880px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: calc(96px + env(safe-area-inset-top, 0px));
+      padding-bottom: 34px;
       overflow: hidden;
-      padding: 58px 0 68px;
+      background: #06070a;
+    }
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      transform: scale(1.04);
+      filter: brightness(0.84) saturate(1.06);
+      transition: opacity 0.45s ease, transform 6s ease-out;
+    }
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(900px 420px at 14% 0%, rgba(224, 60, 49, 0.18), transparent 60%),
-        radial-gradient(760px 460px at 88% 12%, rgba(240, 185, 50, 0.14), transparent 62%),
-        linear-gradient(180deg, #10131b 0%, #0e1016 100%);
+        radial-gradient(62% 70% at 75% 32%, transparent 0%, rgba(8, 9, 13, 0.52) 66%, rgba(8, 9, 13, 0.94) 100%),
+        linear-gradient(90deg, rgba(8, 9, 13, 0.94) 0%, rgba(8, 9, 13, 0.72) 44%, rgba(8, 9, 13, 0.16) 78%, rgba(8, 9, 13, 0.45) 100%),
+        linear-gradient(180deg, rgba(8, 9, 13, 0.65) 0%, transparent 22%, rgba(8, 9, 13, 0.25) 66%, #08090d 100%);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.18fr;
-      gap: 44px;
-      align-items: center;
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(680px 420px at 16% 62%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%);
+      transition: background 0.5s ease;
     }
-    .paw-dots {
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-width: 0;
+    }
+    .hero-copy {
+      max-width: 650px;
+      padding: 20px 0 40px;
+    }
+    .hero-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
+      background: rgba(14, 16, 22, 0.68);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
       margin-bottom: 18px;
     }
-    .paw-dots i {
+    .kicker-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      display: inline-block;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
-    .paw-dots i:nth-child(1) { background: var(--red); }
-    .paw-dots i:nth-child(2) { background: var(--gold); }
-    .paw-dots i:nth-child(3) { background: var(--blue); }
-    .paw-dots i:nth-child(4) { background: var(--green); }
-    .paw-dots span {
-      margin-left: 6px;
+    .hero-kicker span {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
+      letter-spacing: 1.4px;
       color: var(--gold);
     }
-    .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(32px, 4.4vw, 52px);
-      line-height: 1.18;
-      letter-spacing: -0.8px;
-      font-weight: 850;
+    .hero-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(42px, 5.8vw, 72px);
+      line-height: 1.08;
+      letter-spacing: 3px;
+      font-weight: 900;
+      color: #fffdf8;
+      text-shadow: 0 12px 38px rgba(0, 0, 0, 0.72);
     }
-    .hero h1 em {
-      font-style: normal;
-      background: linear-gradient(90deg, #ff7b6b 0%, var(--gold) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .hero-subtitle {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--gold);
     }
     .hero-desc {
-      margin: 0 0 26px;
-      color: var(--text-muted);
-      font-size: 16px;
-      max-width: 470px;
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--text-soft);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      font-size: 13px;
+      color: #e4dfd3;
+    }
+    .hero-highlights li::before {
+      content: "◆ ";
+      color: var(--accent);
+      font-size: 10px;
+      vertical-align: 1px;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 46px;
-      padding: 0 22px;
+      min-height: 48px;
+      padding: 0 24px;
       border-radius: 12px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--red), #bd241a);
+    .btn-gold {
+      background: linear-gradient(135deg, #f3cd7e 0%, #c88b33 100%);
+      color: #161108;
+      box-shadow: 0 12px 32px rgba(229, 184, 105, 0.34);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(229, 184, 105, 0.48);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
       color: #fff;
-      box-shadow: 0 10px 28px rgba(224, 60, 49, 0.34);
+      border-color: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
     }
-    .btn-primary:hover { transform: translateY(-2px); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      border: 1px solid var(--border-strong);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.11);
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold);
       transform: translateY(-2px);
     }
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-    .metric strong {
-      display: block;
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .metric span {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
 
-    /* Interactive Hero Spotlight */
-    .spotlight {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .spotlight-tabs {
+    /* Full Roster Dock at Hero Bottom */
+    .hero-dock {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: rgba(0, 0, 0, 0.28);
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
     }
-    .spotlight-tab {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 13px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-    .spotlight-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
-    .spotlight-tab[aria-selected="true"] {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.06);
-      border-bottom-color: var(--gold);
-    }
-    .spotlight-media {
+    .dock-item {
       position: relative;
-      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(16, 18, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(12px);
+      color: var(--text-soft);
+      text-align: left;
+      cursor: pointer;
       overflow: hidden;
-      background: #0a0c10;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
     }
-    .spotlight-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
+    .dock-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 184, 105, 0.45);
+      color: #fff;
     }
-    .spotlight:hover .spotlight-media img { transform: scale(1.03); }
-    .spotlight-overlay {
+    .dock-item[aria-selected="true"] {
+      background: rgba(24, 27, 38, 0.92);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .dock-item[aria-selected="true"]::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(14,16,22,0.06) 30%, rgba(14,16,22,0.92) 100%);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+    }
+    .dock-thumb {
+      width: 62px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .dock-meta {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 22px;
     }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.13);
-      backdrop-filter: blur(8px);
-      color: #fff;
-    }
-    .pill-hot {
-      background: linear-gradient(135deg, var(--red), #d65b22);
-    }
-    .spotlight-title {
-      margin: 0 0 6px;
-      font-size: 26px;
-      line-height: 1.25;
-      font-weight: 850;
-    }
-    .spotlight-sub {
-      margin: 0;
-      font-size: 14px;
-      color: #d7dce8;
-    }
-    .spotlight-body {
-      padding: 18px 22px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .spotlight-points {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    .dock-name {
       font-size: 13px;
-      color: var(--text-muted);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .spotlight-points li::before {
-      content: "✦ ";
-      color: var(--gold);
+    .dock-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Sections */
     .section {
-      padding: 76px 0;
+      padding: 84px 0;
       border-top: 1px solid var(--border);
       scroll-margin-top: 76px;
     }
@@ -357,284 +400,302 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
     .eyebrow {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 2.6px;
+      letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 8px;
     }
     .section h2 {
       margin: 0;
-      font-size: clamp(26px, 3.2vw, 36px);
-      line-height: 1.25;
-      font-weight: 850;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: 1px;
     }
     .section-lead {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       color: var(--text-muted);
       font-size: 15px;
       max-width: 560px;
     }
 
-    /* Editorial Promo Showcase */
-    .promo-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .promo-card {
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .promo-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .promo-card.reverse {
-      grid-template-columns: 0.95fr 1.15fr;
-    }
-    .promo-card.reverse .promo-media { order: 2; }
-    .promo-media {
-      position: relative;
-      min-height: 290px;
-      background: #0a0c10;
-      overflow: hidden;
-    }
-    .promo-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s ease;
-    }
-    .promo-card:hover .promo-media img { transform: scale(1.04); }
-    .promo-badge {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-      background: rgba(14, 16, 22, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .promo-content {
-      padding: 32px 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .promo-content h3 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      line-height: 1.25;
-      font-weight: 850;
-    }
-    .promo-tagline {
-      margin: 0 0 16px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    .feature-list {
-      margin: 0 0 24px;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 9px;
-    }
-    .feature-list li {
-      font-size: 14px;
-      color: #dce1ec;
-      padding-left: 20px;
-      position: relative;
-    }
-    .feature-list li::before {
-      content: "◆";
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      font-size: 10px;
-      top: 4px;
-    }
-    .promo-actions {
+    /* Filter Pills */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--border-gold);
+      color: #fff;
+    }
+    .filter-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
-    /* Official Auto-Managed Trial Library (#games .trial-grid) */
-    #games {
-      background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
-    }
+    /* Unified Trial Gallery Grid (#games .trial-grid — preserves release-studio-catalog.mjs contract) */
     .trial-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: start;
-      gap: 22px;
+      gap: 24px;
     }
     .trial-card {
-      --accent: var(--red);
-      min-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #151822 0%, #10121a 100%);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 18px;
-      background: var(--bg-card);
+      border-radius: var(--radius);
       overflow: hidden;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .trial-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56);
     }
-    .trial-card:nth-child(2) { --accent: var(--gold); }
-    .trial-card:nth-child(3) { --accent: var(--blue); }
-    .trial-card:nth-child(4) { --accent: var(--green); }
-    .trial-card:nth-child(5) { --accent: #9b6dff; }
+    .trial-card.is-hidden {
+      display: none;
+    }
     .trial-link {
-      display: block;
-      padding: 0 0 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
       text-decoration: none;
+      color: inherit;
     }
     .trial-cover {
+      position: relative;
       aspect-ratio: 16 / 9;
+      background: #090b10;
       overflow: hidden;
-      background: #0a0c10;
-      margin-bottom: 16px;
     }
     .trial-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      transition: transform 0.45s ease;
     }
-    .trial-card:hover .trial-cover img { transform: scale(1.05); }
+    .trial-card:hover .trial-cover img {
+      transform: scale(1.05);
+    }
+    .trial-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 9, 13, 0.08) 45%, rgba(16, 18, 26, 0.92) 100%);
+      pointer-events: none;
+    }
+    .card-badges {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .card-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(8, 9, 13, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      color: #f3eee2;
+    }
+    .card-pill-gold {
+      border-color: rgba(229, 184, 105, 0.48);
+      color: var(--gold);
+    }
     .trial-link h3 {
-      margin: 16px 20px 8px;
-      font-size: 20px;
-      line-height: 1.35;
-      font-weight: 800;
+      margin: 18px 20px 8px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
       color: #fff;
     }
-    .trial-cover + h3 { margin-top: 0; }
     .trial-link p {
-      margin: 0 20px 16px;
-      min-height: 3.1em;
-      font-size: 14px;
-      line-height: 1.6;
+      margin: 0 20px 18px;
+      font-size: 13.5px;
       color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
     }
     .trial-action {
+      margin: 0 20px 16px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      margin: 0 20px;
-      min-height: 42px;
-      padding: 0 16px;
+      height: 42px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid var(--border-strong);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      background: linear-gradient(135deg, rgba(229, 184, 105, 0.20) 0%, rgba(229, 184, 105, 0.08) 100%);
+      border: 1px solid rgba(229, 184, 105, 0.36);
+      color: var(--gold);
+      font-size: 13.5px;
+      font-weight: 800;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-    .trial-link:hover .trial-action {
-      background: var(--red);
-      border-color: var(--red);
+    .trial-card:hover .trial-action {
+      background: linear-gradient(135deg, #f3cd7e 0%, #c88b33 100%);
+      color: #161108;
     }
-    .trial-link:focus-visible,
-    .trial-qr summary:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
-    }
+
+    /* Card Footer (QR + TapTap link) */
     .trial-qr {
       border-top: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.18);
+      background: rgba(8, 9, 13, 0.45);
     }
     .trial-qr summary {
+      list-style: none;
+      padding: 12px 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 46px;
-      padding: 8px 20px;
-      color: #cfd6e6;
-      font-size: 13px;
-      font-weight: 700;
-      list-style: none;
-      cursor: pointer;
+      transition: color 0.18s ease;
     }
     .trial-qr summary::-webkit-details-marker { display: none; }
     .trial-qr summary::after {
-      content: "+";
-      font-size: 18px;
-      font-weight: 400;
+      content: "展开二维码 ▾";
+      font-size: 12px;
       color: var(--gold);
     }
-    .trial-qr[open] summary::after { content: "−"; }
+    .trial-qr[open] summary::after {
+      content: "收起 ▴";
+    }
+    .trial-qr summary:hover { color: #fff; }
     .trial-qr-image {
+      padding: 6px 20px 20px;
       display: flex;
-      justify-content: center;
-      padding: 6px 18px 20px;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
     .trial-qr-image img {
-      width: min(100%, 176px);
-      height: auto;
-      aspect-ratio: 1;
+      width: 176px;
+      height: 176px;
       border-radius: 12px;
       background: #fff;
       padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
+    .card-taptap-bar {
+      padding: 0 20px 14px;
+      background: rgba(8, 9, 13, 0.45);
+    }
+    .card-taptap-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5eead4;
+      text-decoration: none;
+    }
+    .card-taptap-link:hover { text-decoration: underline; }
 
-    /* About Studio */
+    /* About Studio Section */
     .about-grid {
       display: grid;
-      grid-template-columns: 0.78fr 1.22fr;
-      gap: 44px;
+      grid-template-columns: 320px 1fr;
+      gap: 52px;
       align-items: center;
     }
-    .crest-box {
-      background: radial-gradient(circle at center, rgba(240, 185, 50, 0.16), rgba(21, 25, 35, 0.9) 70%);
-      border: 1px solid var(--border);
+    .crest-card {
+      position: relative;
+      padding: 28px;
       border-radius: 24px;
-      padding: 32px;
+      background: radial-gradient(circle at 50% 30%, rgba(229, 184, 105, 0.14), rgba(19, 22, 32, 0.96) 72%);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow);
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
     }
-    .crest-box img {
-      width: min(100%, 300px);
-      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
+    .crest-card img {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+    }
+    .crest-caption {
+      margin-top: 14px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .stat-box {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .stat-box span {
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
     .pillars {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 24px;
+      gap: 16px;
     }
     .pillar {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
+      padding: 20px;
       border-radius: 14px;
-      padding: 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
     }
     .pillar h3 {
       margin: 0 0 6px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: #fff;
     }
@@ -647,204 +708,176 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 30px 0 42px;
-      color: var(--text-muted);
+      background: #06070a;
+      padding-top: 34px;
+      padding-bottom: calc(42px + env(safe-area-inset-bottom, 0px));
       font-size: 13px;
+      color: var(--text-muted);
     }
     .footer-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    footer a {
-      color: #d7dce8;
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-soft);
       text-decoration: none;
     }
-    footer a:hover { color: var(--gold); }
+    .footer-links a:hover { color: var(--gold); }
 
-    @media (max-width: 960px) {
-      .hero-grid,
-      .promo-card,
-      .promo-card.reverse,
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-      .promo-card.reverse .promo-media { order: 0; }
+    /* QR Modal */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 10, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    }
+    .qr-modal.open { display: flex; }
+    .qr-dialog {
+      width: min(360px, 100%);
+      padding: 28px 24px 24px;
+      border-radius: 22px;
+      background: #141722;
+      border: 1px solid var(--border-gold);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .qr-dialog h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+    }
+    .qr-dialog p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .qr-dialog img {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 18px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .trial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pillars { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
     }
-    @media (max-width: 600px) {
-      .wrap { padding: 0 18px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 36px 0 48px; }
+    @media (max-width: 720px) {
+      html, body { max-width: 100vw; overflow-x: hidden; }
+      .wrap {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        width: 100%;
+        max-width: 100vw;
+      }
+      .nav-links, .nav-ghost { display: none; }
+      .hero { height: auto; min-height: 640px; padding-top: calc(86px + env(safe-area-inset-top, 0px)); }
+      .hero-copy { padding: 10px 0 24px; }
+      .hero-title { font-size: 38px; }
+      .hero-dock {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .dock-item { flex: 0 0 186px; scroll-snap-align: start; }
+      .section h2 { font-size: 24px; }
+      .trial-grid, .stats-row, .pillars { grid-template-columns: 1fr; }
       .section { padding: 52px 0; }
-      .promo-content { padding: 22px; }
-      .trial-grid { grid-template-columns: 1fr; }
-      .trial-link p { min-height: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home">
-        <img src="./assets/logo-web.png" width="44" height="44" alt="小花的姐夫游戏工作室 Logo">
+      <a class="brand" href="#top">
+        <img src="./assets/logo-web.png" width="42" height="42" alt="Five Paws Studio Logo">
         <span class="brand-text">
           <span class="brand-title">小花的姐夫游戏工作室</span>
-          <span class="brand-sub">Five Paws Studio</span>
+          <span class="brand-sub">FIVE PAWS STUDIO</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#showcase">主打宣传</a>
-        <a href="#games">在线试玩</a>
-        <a href="#about">关于我们</a>
-        <a class="nav-cta" href="#games">立即试玩 ↗</a>
+        <a href="#top">主打作品</a>
+        <a href="#games">全部试玩</a>
+        <a href="#about">关于工作室</a>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-ghost" href="https://www.taptap.cn/developer/562932" target="_blank" rel="noopener">TapTap 主页 ↗</a>
+        <a class="nav-cta" href="#games">即刻试玩</a>
+      </div>
     </div>
   </header>
 
-  <main id="home">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="paw-dots" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-            <span>Five Paws Studio</span>
-          </div>
-          <h1>两个人，三只猫。<br>做<em>打开就上头</em>的原创好游戏。</h1>
-          <p class="hero-desc">专注轻量化商业级小游戏与独立玩法研发——从东方水墨修仙割草，到末日搜打撤与暗夜奇幻冒险，无需下载，手机电脑打开即玩。</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#showcase">浏览游戏宣传 ↓</a>
-            <a class="btn btn-ghost" href="#games">直接进入试玩大厅</a>
-          </div>
-          <div class="hero-metrics">
-            <div class="metric"><strong>3 款</strong><span>线上可玩作品</span></div>
-            <div class="metric"><strong>0 下载</strong><span>网页秒开畅玩</span></div>
-            <div class="metric"><strong>全端适配</strong><span>PC 与手机竖屏</span></div>
-          </div>
-        </div>
-
-        <div class="spotlight" aria-label="主打游戏宣传轮播">
-          <div class="spotlight-tabs" role="tablist">
-            <button class="spotlight-tab" role="tab" aria-selected="true" data-key="qinglian">青莲逆天诀</button>
-            <button class="spotlight-tab" role="tab" aria-selected="false" data-key="doomsday">末日余烬</button>
-            <button class="spotlight-tab" role="tab" aria-selected="false" data-key="jingye">荆夜：漫漫长夜</button>
-          </div>
-          <div class="spotlight-media">
-            <img id="sp-img" src="./assets/promo-qinglian.jpg" alt="青莲逆天诀 宣传主视觉">
-            <div class="spotlight-overlay">
-              <div class="badge-row" id="sp-badges">
-                <span class="pill pill-hot">最新主打</span>
-                <span class="pill">东方水墨修仙</span>
-                <span class="pill">单手肉鸽割草</span>
-              </div>
-              <h2 class="spotlight-title" id="sp-title">青莲逆天诀</h2>
-              <p class="spotlight-sub" id="sp-sub">废柴觉醒逆天系统，百关大世界割草飞升，一指掌控万剑齐发。</p>
-            </div>
-          </div>
-          <div class="spotlight-body">
-            <ul class="spotlight-points" id="sp-points">
-              <li>100 关差异化修仙大世界</li>
-              <li>无尽怪潮 · 通天妖塔 · 渡劫飞升</li>
-              <li>离线收益 + 永久本地存档</li>
-            </ul>
-            <a class="btn btn-primary" id="sp-play" href="https://five-paws-iaa.github.io/five-paws-studio/games/qinglian-nitian-jue/">立即试玩 ↗</a>
-          </div>
-        </div>
+  <main id="top">
+    <section class="hero" aria-label="主打作品展映">
+      <div class="hero-backdrop">
+        <img id="hero-bg" src="./assets/promo-qinglian.jpg" alt="青莲逆天诀主视觉">
       </div>
-    </section>
+      <div class="hero-glow"></div>
 
-    <section class="section" id="showcase">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Game Showcase</div>
-            <h2>主打作品宣传</h2>
-            <p class="section-lead">每一款作品都拥有独立的世界观、美术风格与核心爽点，点击即可直接在浏览器体验完整试玩版。</p>
+      <div class="wrap hero-content">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-dot"></span>
+            <span id="hero-status">主打大作 · 网页即玩</span>
+          </div>
+          <h1 class="hero-title" id="hero-title">青莲逆天诀</h1>
+          <p class="hero-subtitle" id="hero-subtitle">东方水墨修仙 · 单手肉鸽割草</p>
+          <p class="hero-desc" id="hero-desc">废柴外门弟子觉醒太古青莲系统，在手绘宣纸水墨长卷中单手御剑，百关十重仙域割草飞升、法宝洗炼与渡劫飞升。</p>
+          <ul class="hero-highlights" id="hero-highlights">
+            <li>100 关十重水墨仙域</li>
+            <li>单手自动御剑与神通进化</li>
+            <li>离线收益与长线境界突破</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-gold" id="hero-play" href="https://five-paws-iaa.github.io/five-paws-studio/games/qinglian-nitian-jue/">立即网页试玩 ↗</a>
+            <a class="btn btn-glass" id="hero-taptap" href="https://www.taptap.cn/app/1161150" target="_blank" rel="noopener">前往 TapTap 商店</a>
+            <button class="btn btn-glass" id="hero-qr-btn" type="button">手机扫码试玩</button>
           </div>
         </div>
 
-        <div class="promo-list">
-          <article class="promo-card">
-            <div class="promo-media">
-              <img src="./assets/promo-qinglian.jpg" loading="lazy" decoding="async" alt="青莲逆天诀宣传图">
-              <span class="promo-badge">主打新作 · 东方水墨修仙割草</span>
-            </div>
-            <div class="promo-content">
-              <div class="badge-row">
-                <span class="pill pill-hot">竖屏单手操作</span>
-                <span class="pill">肉鸽割草</span>
-                <span class="pill">境界突破</span>
-              </div>
-              <h3>青莲逆天诀</h3>
-              <p class="promo-tagline">以东方水墨玄幻美学打造的竖屏修仙肉鸽割草游戏。从一介废柴觉醒青莲系统，御剑斩尽漫天妖潮，历经十重仙域渡劫飞升。</p>
-              <ul class="feature-list">
-                <li>100 个差异化主线关卡 + 无尽怪潮、通天妖塔、随机秘境与每日试炼</li>
-                <li>单手虚拟摇杆自动攻击，局内自由构筑法宝与技能共鸣进化</li>
-                <li>随机词条装备洗炼、一键分解突破、七日福利与离线挂机修为</li>
-              </ul>
-              <div class="promo-actions">
-                <a class="btn btn-primary" href="https://five-paws-iaa.github.io/five-paws-studio/games/qinglian-nitian-jue/">立即在线试玩 ↗</a>
-                <a class="btn btn-ghost" href="#games">查看手机扫码</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="promo-card reverse">
-            <div class="promo-media">
-              <img src="./assets/promo-doomsday.jpg" loading="lazy" decoding="async" alt="末日余烬宣传图">
-              <span class="promo-badge">末日生存 · 探索搜刮撤离</span>
-            </div>
-            <div class="promo-content">
-              <div class="badge-row">
-                <span class="pill">废土生存</span>
-                <span class="pill">物资搜刮</span>
-                <span class="pill">极限撤离</span>
-              </div>
-              <h3>末日余烬</h3>
-              <p class="promo-tagline">文明崩塌后的余烬废土，深入危机四伏的荒废城区，在资源匮乏与强敌环伺之间规划路线、搜集关键补给，赶在夜幕吞噬前抵达撤离点。</p>
-              <ul class="feature-list">
-                <li>高张力废土探索体验，每一格移动都伴随风险与丰厚回报</li>
-                <li>搜集补给、管理装备负重，在贪婪搜刮与安全撤离间做出抉择</li>
-                <li>快节奏单局体验，随时随地开启一场紧张刺激的末日突围</li>
-              </ul>
-              <div class="promo-actions">
-                <a class="btn btn-primary" href="https://five-paws-iaa.github.io/five-paws-studio/games/doomsday-embers/">立即在线试玩 ↗</a>
-                <a class="btn btn-ghost" href="#games">查看手机扫码</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="promo-card">
-            <div class="promo-media">
-              <img src="./assets/promo-jingye.jpg" loading="lazy" decoding="async" alt="荆夜：漫漫长夜宣传图">
-              <span class="promo-badge">暗夜奇幻 · 构筑冒险 RPG</span>
-            </div>
-            <div class="promo-content">
-              <div class="badge-row">
-                <span class="pill">暗夜冒险</span>
-                <span class="pill">装备整备</span>
-                <span class="pill">策略自动战</span>
-              </div>
-              <h3>荆夜：漫漫长夜</h3>
-              <p class="promo-tagline">提灯步入荆棘丛生的漫漫长夜。在神秘古堡与迷雾荒野间踏上未知旅途，整备你的武器与行囊，以精妙的策略构筑迎接每一次暗夜遭遇战。</p>
-              <ul class="feature-list">
-                <li>浓郁暗黑童话与哥特奇幻美术氛围，沉浸式旅途叙事体验</li>
-                <li>战前自由搭配装备与技能流派，轻松上手的策略自动战斗</li>
-                <li>已同步推出网页试玩版与安卓端版本，随时开启长夜冒险</li>
-              </ul>
-              <div class="promo-actions">
-                <a class="btn btn-primary" href="https://five-paws-iaa.github.io/five-paws-studio/games/jingye-game/">立即在线试玩 ↗</a>
-                <a class="btn btn-ghost" href="jingye-privacy.html">安卓隐私政策</a>
-              </div>
-            </div>
-          </article>
+        <div class="hero-dock" id="hero-dock" role="tablist" aria-label="作品切换">
+          <button class="dock-item" type="button" role="tab" aria-selected="true" data-slug="qinglian-nitian-jue">
+            <img class="dock-thumb" src="./assets/promo-qinglian.jpg" alt="青莲逆天诀">
+            <span class="dock-meta"><span class="dock-name">青莲逆天诀</span><span class="dock-tag">东方水墨 · 修仙割草</span></span>
+          </button>
+          <button class="dock-item" type="button" role="tab" aria-selected="false" data-slug="zhenshilu">
+            <img class="dock-thumb" src="./assets/promo-zhenshilu.jpg" alt="镇尸录">
+            <span class="dock-meta"><span class="dock-name">镇尸录</span><span class="dock-tag">茅山志怪 · 牌组割草</span></span>
+          </button>
+          <button class="dock-item" type="button" role="tab" aria-selected="false" data-slug="baizhan">
+            <img class="dock-thumb" src="./assets/promo-baizhan.jpg" alt="百战">
+            <span class="dock-meta"><span class="dock-name">百战</span><span class="dock-tag">古代战争 · 军阵对决</span></span>
+          </button>
+          <button class="dock-item" type="button" role="tab" aria-selected="false" data-slug="doomsday-embers">
+            <img class="dock-thumb" src="./assets/promo-doomsday.jpg" alt="末日余烬">
+            <span class="dock-meta"><span class="dock-name">末日余烬</span><span class="dock-tag">末日废土 · 搜刮撤离</span></span>
+          </button>
+          <button class="dock-item" type="button" role="tab" aria-selected="false" data-slug="jingye-game">
+            <img class="dock-thumb" src="./assets/promo-jingye.jpg" alt="荆夜：漫漫长夜">
+            <span class="dock-meta"><span class="dock-name">荆夜：漫漫长夜</span><span class="dock-tag">暗夜哥特 · 流派构筑</span></span>
+          </button>
         </div>
       </div>
     </section>
@@ -853,17 +886,24 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Playable Library</div>
-            <h2>在线试玩大厅</h2>
-            <p class="section-lead">所有已发布作品均已收纳至工作室总库，支持浏览器直接试玩，也可展开二维码用手机相机扫码畅玩。</p>
+            <div class="eyebrow">PLAYABLE CATALOG</div>
+            <h2>全部原创作品 · 网页即点即玩</h2>
+            <p class="section-lead">所有作品均托管于工作室官网，无需下载安装包，桌面与手机浏览器均可直接进入完整试玩。</p>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="按题材筛选">
+            <button class="filter-btn active" type="button" data-filter="all">全部作品</button>
+            <button class="filter-btn" type="button" data-filter="action">修仙 · 志怪</button>
+            <button class="filter-btn" type="button" data-filter="strategy">战争 · 策略</button>
+            <button class="filter-btn" type="button" data-filter="survival">生存 · 冒险</button>
           </div>
         </div>
+
         <div class="trial-grid">
           <article class="trial-card" data-opengame-id="ddaf0084-e1ae-4099-97e2-c10845262908">
             <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/qinglian-nitian-jue/" aria-labelledby="opengame-trial-qinglian-nitian-jue-play opengame-trial-qinglian-nitian-jue-title">
               <div class="trial-cover"><img src="./assets/promo-qinglian.jpg" loading="lazy" decoding="async" alt="青莲逆天诀封面"></div>
               <h3 id="opengame-trial-qinglian-nitian-jue-title">青莲逆天诀</h3>
-              <p>东方水墨修仙肉鸽割草，单手自动御剑、百关大世界与渡劫飞升。</p>
+              <p>东方水墨修仙肉鸽割草，单手自动御剑、百关十重仙域与渡劫飞升。</p>
               <span class="trial-action" id="opengame-trial-qinglian-nitian-jue-play">在线试玩 <span aria-hidden="true">↗</span></span>
             </a>
             <details class="trial-qr">
@@ -873,11 +913,39 @@
               </div>
             </details>
           </article>
+          <article class="trial-card" data-opengame-id="zhenshilu-v1">
+            <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/zhenshilu/" aria-labelledby="opengame-trial-zhenshilu-play opengame-trial-zhenshilu-title">
+              <div class="trial-cover"><img src="./assets/promo-zhenshilu.jpg" loading="lazy" decoding="async" alt="镇尸录封面"></div>
+              <h3 id="opengame-trial-zhenshilu-title">镇尸录</h3>
+              <p>清末茅山道术×命途牌组单手割草，九图层志怪大地图百关斩尸王。</p>
+              <span class="trial-action" id="opengame-trial-zhenshilu-play">在线试玩 <span aria-hidden="true">↗</span></span>
+            </a>
+            <details class="trial-qr">
+              <summary aria-label="镇尸录 手机扫码">手机扫码</summary>
+              <div class="trial-qr-image">
+                <img src="./play-qr/zhenshilu.png" width="1080" height="1080" loading="lazy" decoding="async" alt="镇尸录在线试玩二维码">
+              </div>
+            </details>
+          </article>
+          <article class="trial-card" data-opengame-id="baizhan-v1">
+            <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/baizhan/" aria-labelledby="opengame-trial-baizhan-play opengame-trial-baizhan-title">
+              <div class="trial-cover"><img src="./assets/promo-baizhan.jpg" loading="lazy" decoding="async" alt="百战封面"></div>
+              <h3 id="opengame-trial-baizhan-title">百战</h3>
+              <p>中式像素古代军团战争，单手统率六大兵种、即时切换四大军阵征战百关。</p>
+              <span class="trial-action" id="opengame-trial-baizhan-play">在线试玩 <span aria-hidden="true">↗</span></span>
+            </a>
+            <details class="trial-qr">
+              <summary aria-label="百战 手机扫码">手机扫码</summary>
+              <div class="trial-qr-image">
+                <img src="./play-qr/baizhan.png" width="1080" height="1080" loading="lazy" decoding="async" alt="百战在线试玩二维码">
+              </div>
+            </details>
+          </article>
           <article class="trial-card">
             <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/doomsday-embers/" aria-labelledby="doomsday-embers-play-label doomsday-embers-title">
               <div class="trial-cover"><img src="./assets/promo-doomsday.jpg" loading="lazy" decoding="async" alt="末日余烬封面"></div>
               <h3 id="doomsday-embers-title">末日余烬</h3>
-              <p>末日生存，探索废土城区、搜集补给并在危机中寻找撤离点。</p>
+              <p>末日生存探索，深入废土城区搜集关键补给并在危机逼近前极限撤离。</p>
               <span class="trial-action" id="doomsday-embers-play-label">在线试玩 <span aria-hidden="true">↗</span></span>
             </a>
             <details class="trial-qr">
@@ -891,7 +959,7 @@
             <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/jingye-game/" aria-labelledby="jingye-game-play-label jingye-game-title">
               <div class="trial-cover"><img src="./assets/promo-jingye.jpg" loading="lazy" decoding="async" alt="荆夜：漫漫长夜封面"></div>
               <h3 id="jingye-game-title">荆夜：漫漫长夜</h3>
-              <p>暗夜奇幻冒险，战前装备整备、探索旅程与策略自动战斗。</p>
+              <p>暗夜哥特奇幻冒险，战前装备整备、流派构筑与迷雾古堡策略自动战。</p>
               <span class="trial-action" id="jingye-game-play-label">在线试玩 <span aria-hidden="true">↗</span></span>
             </a>
             <details class="trial-qr">
@@ -901,55 +969,48 @@
               </div>
             </details>
           </article>
-          <article class="trial-card" data-opengame-id="zhenshilu-v1">
-            <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/zhenshilu/" aria-labelledby="opengame-trial-zhenshilu-play opengame-trial-zhenshilu-title">
-              <h3 id="opengame-trial-zhenshilu-title">镇尸录</h3>
-              <span class="trial-action" id="opengame-trial-zhenshilu-play">在线试玩 <span aria-hidden="true">↗</span></span>
-            </a>
-            <details class="trial-qr">
-              <summary aria-label="镇尸录 手机扫码">手机扫码</summary>
-              <div class="trial-qr-image">
-                <img src="./play-qr/zhenshilu.png" width="1080" height="1080" loading="lazy" decoding="async" alt="镇尸录在线试玩二维码">
-              </div>
-            </details>
-          </article>
-          <article class="trial-card" data-opengame-id="baizhan-v1">
-            <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/baizhan/" aria-labelledby="opengame-trial-baizhan-play opengame-trial-baizhan-title">
-              <h3 id="opengame-trial-baizhan-title">百战</h3>
-              <span class="trial-action" id="opengame-trial-baizhan-play">在线试玩 <span aria-hidden="true">↗</span></span>
-            </a>
-            <details class="trial-qr">
-              <summary aria-label="百战 手机扫码">手机扫码</summary>
-              <div class="trial-qr-image">
-                <img src="./play-qr/baizhan.png" width="1080" height="1080" loading="lazy" decoding="async" alt="百战在线试玩二维码">
-              </div>
-            </details>
-          </article>
         </div>
       </div>
     </section>
 
     <section class="section" id="about">
       <div class="wrap about-grid">
-        <div class="crest-box">
-          <img src="./assets/logo-web.png" width="300" height="300" loading="lazy" decoding="async" alt="两位主人与三只猫组成的 Five Paws Studio 家庭徽章">
+        <div class="crest-card">
+          <img src="./assets/logo-web.png" width="220" height="220" loading="lazy" decoding="async" alt="两个人与三只猫组成的 Five Paws Studio 徽章">
+          <div class="crest-caption">两个人 · 三只猫 · 独立研发</div>
         </div>
         <div>
-          <div class="eyebrow">About Five Paws Studio</div>
+          <div class="eyebrow">ABOUT FIVE PAWS STUDIO</div>
           <h2>关于小花的姐夫游戏工作室</h2>
-          <p class="section-lead">我们是一个热爱游戏的独立研发品牌——两个人，三只猫，怀揣着把每一个灵感做成可玩好游戏的执念。我们相信，真正迷人的游戏不靠堆砌复杂操作，而靠扎实的核心循环、鲜明的视觉风格和持续打磨的手感。</p>
+          <p class="section-lead">我们是一家独立原创游戏工作室——两个人，三只猫，把每一个闪光的玩法灵感认真打磨成真正耐玩的作品。拒绝粗制滥造与空壳换皮，坚持用鲜明的美术风格、扎实的核心循环和极简爽快的操作反馈打动玩家。</p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong id="stat-count">5+</strong>
+              <span>原创可玩作品</span>
+            </div>
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>网页打开即点即玩</span>
+            </div>
+            <div class="stat-box">
+              <strong>TapTap</strong>
+              <span>持续上架同步更新</span>
+            </div>
+          </div>
+
           <div class="pillars">
             <div class="pillar">
-              <h3>原创核心玩法</h3>
-              <p>拒绝换皮与空壳系统，聚焦一上手就停不下来的爽快循环。</p>
+              <h3>原创玩法循环</h3>
+              <p>每款作品拥有独立战斗目标、机制与构筑深度，不止步于数值堆叠。</p>
             </div>
             <div class="pillar">
-              <h3>鲜明视觉表达</h3>
-              <p>从水墨玄幻到暗夜哥特，为每款作品打造专属的视觉记忆点。</p>
+              <h3>统一商业美术</h3>
+              <p>从水墨仙域、茅山志怪到像素战阵，全链路手绘资产与氛围光影。</p>
             </div>
             <div class="pillar">
-              <h3>快速迭代试玩</h3>
-              <p>所有作品直接上线网页试玩，持续根据真实反馈打磨品质。</p>
+              <h3>公开直玩验证</h3>
+              <p>所有作品第一时间上线官网与 TapTap，根据真实玩家体验持续打磨。</p>
             </div>
           </div>
         </div>
@@ -959,80 +1020,254 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>© 2026 小花的姐夫游戏工作室 · Five Paws Studio</span>
-      <span>独立游戏研发 · 全部试玩均托管于工作室官网 · <a href="privacy.html">隐私政策</a></span>
+      <span>© 2026 小花的姐夫游戏工作室 · FIVE PAWS STUDIO</span>
+      <div class="footer-links">
+        <a href="https://www.taptap.cn/developer/562932" target="_blank" rel="noopener">TapTap 开发者主页</a>
+        <a href="mailto:zhj001x@foxmail.com">联系合作：zhj001x@foxmail.com</a>
+        <a href="./privacy.html">隐私政策</a>
+      </div>
     </div>
   </footer>
 
+  <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-dialog">
+      <h3 id="qr-modal-title">手机扫码试玩</h3>
+      <p>使用手机相机或微信扫描下方二维码，无需下载即刻开玩</p>
+      <img id="qr-modal-img" src="./play-qr/qinglian-nitian-jue.png" alt="试玩二维码">
+      <button class="btn btn-gold" id="qr-modal-close" type="button" style="width:100%">关闭</button>
+    </div>
+  </div>
+
   <script>
     (() => {
-      const DATA = {
-        qinglian: {
-          img: './assets/promo-qinglian.jpg',
-          alt: '青莲逆天诀 宣传主视觉',
-          badges: [['最新主打', true], ['东方水墨修仙', false], ['单手肉鸽割草', false]],
+      const FALLBACK_META = {
+        'qinglian-nitian-jue': {
           title: '青莲逆天诀',
-          sub: '废柴觉醒逆天系统，百关大世界割草飞升，一指掌控万剑齐发。',
-          points: ['100 关差异化修仙大世界', '无尽怪潮 · 通天妖塔 · 渡劫飞升', '离线收益 + 永久本地存档'],
-          url: 'https://five-paws-iaa.github.io/five-paws-studio/games/qinglian-nitian-jue/'
+          subtitle: '东方水墨修仙 · 单手肉鸽割草',
+          desc: '废柴外门弟子觉醒太古青莲系统，在手绘宣纸水墨长卷中单手御剑，百关十重仙域割草飞升、法宝洗炼与渡劫飞升。',
+          cover: './assets/promo-qinglian.jpg',
+          category: 'action',
+          categoryLabel: '修仙割草',
+          status: '主打大作 · 网页即玩',
+          taptapUrl: 'https://www.taptap.cn/app/1161150',
+          taptapLabel: 'TapTap 商店',
+          accent: '#3dd6b5',
+          highlights: ['100 关十重水墨仙域', '单手自动御剑与神通进化', '离线收益与长线境界突破']
         },
-        doomsday: {
-          img: './assets/promo-doomsday.jpg',
-          alt: '末日余烬 宣传主视觉',
-          badges: [['末日生存', true], ['探索搜刮', false], ['极限撤离', false]],
+        'zhenshilu': {
+          title: '镇尸录',
+          subtitle: '清末茅山道术 · 命途牌组割草',
+          desc: '融合民俗志怪、冥途掌柜牌组奇遇与单手割草生存。九图层手绘暗黑古村地图，四大职业携灵宠斩煞破局。',
+          cover: './assets/promo-zhenshilu.jpg',
+          category: 'action',
+          categoryLabel: '民俗志怪',
+          status: '最新上线 · TapTap 审核中',
+          taptapUrl: 'https://www.taptap.cn/app/1162163',
+          taptapLabel: 'TapTap 商店',
+          accent: '#e07634',
+          highlights: ['冥途牌组奇遇与天命四签', '10 大志怪主题 100 关', '四大道门职业与实机灵宠']
+        },
+        'baizhan': {
+          title: '百战',
+          subtitle: '中国古代像素军团 · 即时变阵',
+          desc: '单手统率六大兵种与三大名将，即时切换圆盾、锋矢、雁行、鹤翼四大军阵，征战函谷关与赤壁等十大战场百关战役。',
+          cover: './assets/promo-baizhan.jpg',
+          category: 'strategy',
+          categoryLabel: '古代战争',
+          status: '新作上线 · 网页即玩',
+          taptapUrl: 'https://www.taptap.cn/app/1162195',
+          taptapLabel: 'TapTap 商店',
+          accent: '#f0b932',
+          highlights: ['六大兵种与四大即时军阵', '野战/护粮/夺旗/斩首/守城', '百关古战场与无尽演武']
+        },
+        'doomsday-embers': {
           title: '末日余烬',
-          sub: '深入余烬废土城区，搜集关键补给，在危机逼近前成功撤离。',
-          points: ['高张力废土探索搜刮', '物资负重与撤离博弈', '快节奏单局突围体验'],
-          url: 'https://five-paws-iaa.github.io/five-paws-studio/games/doomsday-embers/'
+          subtitle: '废土生存探索 · 物资搜刮撤离',
+          desc: '深入余烬废土城区，在危险步步逼近前规划搜刮路线、权衡背包负重与战斗风险，带回核心物资成功撤离。',
+          cover: './assets/promo-doomsday.jpg',
+          category: 'survival',
+          categoryLabel: '末日生存',
+          status: '经典试玩 · 网页即玩',
+          taptapUrl: '',
+          taptapLabel: '',
+          accent: '#e04f3e',
+          highlights: ['高张力废土探索搜刮', '物资负重与撤离点博弈', '快节奏单局突围体验']
         },
-        jingye: {
-          img: './assets/promo-jingye.jpg',
-          alt: '荆夜：漫漫长夜 宣传主视觉',
-          badges: [['暗夜奇幻', true], ['装备构筑', false], ['策略自动战', false]],
+        'jingye-game': {
           title: '荆夜：漫漫长夜',
-          sub: '提灯穿行荆棘长夜，整备行囊与流派构筑，迎战迷雾古堡的未知强敌。',
-          points: ['暗黑童话哥特美术风格', '自由装备与技能流派搭配', '网页即玩 + 安卓端同步'],
-          url: 'https://five-paws-iaa.github.io/five-paws-studio/games/jingye-game/'
+          subtitle: '暗夜哥特冒险 · 装备流派构筑',
+          desc: '提灯穿行荆棘长夜，战前自由整备行囊与技能流派构筑，迎战迷雾古堡与荒野深处的未知强敌。',
+          cover: './assets/promo-jingye.jpg',
+          category: 'strategy',
+          categoryLabel: '暗夜策略',
+          status: 'TapTap 已上线',
+          taptapUrl: 'https://www.taptap.cn/app/1119808',
+          taptapLabel: 'TapTap 游玩',
+          accent: '#8c7bff',
+          highlights: ['暗黑童话哥特美术风格', '自由装备与流派构筑', '网页试玩 + TapTap 小游戏']
         }
       };
 
-      const tabs = [...document.querySelectorAll('.spotlight-tab')];
-      const img = document.getElementById('sp-img');
-      const badges = document.getElementById('sp-badges');
-      const title = document.getElementById('sp-title');
-      const sub = document.getElementById('sp-sub');
-      const points = document.getElementById('sp-points');
-      const play = document.getElementById('sp-play');
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
 
-      let current = 0;
-      const keys = Object.keys(DATA);
+      const heroBg = document.getElementById('hero-bg');
+      const heroStatus = document.getElementById('hero-status');
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroDesc = document.getElementById('hero-desc');
+      const heroHighlights = document.getElementById('hero-highlights');
+      const heroPlay = document.getElementById('hero-play');
+      const heroTapTap = document.getElementById('hero-taptap');
+      const heroQrBtn = document.getElementById('hero-qr-btn');
+      const dockItems = [...document.querySelectorAll('.dock-item')];
+
+      const modal = document.getElementById('qr-modal');
+      const modalTitle = document.getElementById('qr-modal-title');
+      const modalImg = document.getElementById('qr-modal-img');
+      const modalClose = document.getElementById('qr-modal-close');
+
+      let activeSlug = 'qinglian-nitian-jue';
+      let gamesMeta = { ...FALLBACK_META };
       let timer = null;
 
-      function render(key) {
-        const item = DATA[key];
-        if (!item) return;
-        tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.key === key)));
-        img.src = item.img;
-        img.alt = item.alt;
-        badges.innerHTML = item.badges.map(([text, hot]) =>
-          `<span class="pill${hot ? ' pill-hot' : ''}">${text}</span>`
-        ).join('');
-        title.textContent = item.title;
-        sub.textContent = item.sub;
-        points.innerHTML = item.points.map(p => `<li>${p}</li>`).join('');
-        play.href = item.url;
-        current = keys.indexOf(key);
+      function slugFromHref(href) {
+        const m = String(href || '').match(/\/games\/([a-z0-9-]+)\/?$/i);
+        return m ? m[1] : '';
       }
 
-      tabs.forEach(t => t.addEventListener('click', () => {
-        render(t.dataset.key);
-        if (timer) clearInterval(timer);
-      }));
+      function renderHero(slug) {
+        const item = gamesMeta[slug];
+        if (!item) return;
+        activeSlug = slug;
+        document.documentElement.style.setProperty('--accent', item.accent || '#3dd6b5');
+        heroBg.src = item.cover;
+        heroBg.alt = item.title + ' 主视觉';
+        heroStatus.textContent = item.status || '原创作品 · 网页即玩';
+        heroTitle.textContent = item.title;
+        heroSubtitle.textContent = item.subtitle || '';
+        heroDesc.textContent = item.desc || '';
+        heroHighlights.innerHTML = (item.highlights || []).map((t) => `<li>${t}</li>`).join('');
+        heroPlay.href = `https://five-paws-iaa.github.io/five-paws-studio/games/${slug}/`;
+        if (item.taptapUrl) {
+          heroTapTap.href = item.taptapUrl;
+          heroTapTap.textContent = `前往 ${item.taptapLabel || 'TapTap'}`;
+          heroTapTap.style.display = 'inline-flex';
+        } else {
+          heroTapTap.style.display = 'none';
+        }
+        dockItems.forEach((btn) => {
+          btn.setAttribute('aria-selected', String(btn.dataset.slug === slug));
+        });
+      }
 
-      timer = setInterval(() => {
-        current = (current + 1) % keys.length;
-        render(keys[current]);
-      }, 6500);
+      function enhanceCards() {
+        const cards = [...document.querySelectorAll('#games .trial-card')];
+        const countEl = document.getElementById('stat-count');
+        if (countEl) countEl.textContent = `${cards.length}+`;
+
+        cards.forEach((card) => {
+          const link = card.querySelector('a.trial-link');
+          if (!link) return;
+          const slug = slugFromHref(link.getAttribute('href'));
+          const meta = gamesMeta[slug] || {
+            title: link.querySelector('h3')?.textContent?.trim() || slug,
+            desc: '原创网页小游戏，打开浏览器即点即玩。',
+            cover: `./games/${slug}/assets/cover.png`,
+            category: 'action',
+            categoryLabel: '原创新作',
+            status: '网页即玩',
+            taptapUrl: ''
+          };
+          card.dataset.category = meta.category || 'action';
+
+          // 自动为脚本新插入的无封面卡片补齐封面与描述，不修改源码静态契约
+          let coverBox = link.querySelector('.trial-cover');
+          if (!coverBox) {
+            coverBox = document.createElement('div');
+            coverBox.className = 'trial-cover';
+            const img = document.createElement('img');
+            img.src = meta.cover;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.alt = `${meta.title}封面`;
+            coverBox.appendChild(img);
+            link.insertBefore(coverBox, link.firstChild);
+          }
+          if (!coverBox.querySelector('.card-badges')) {
+            const badges = document.createElement('div');
+            badges.className = 'card-badges';
+            badges.innerHTML = `<span class="card-pill">${meta.categoryLabel || '原创游戏'}</span><span class="card-pill card-pill-gold">${meta.status || '网页即玩'}</span>`;
+            coverBox.appendChild(badges);
+          }
+          if (!link.querySelector('p') && meta.desc) {
+            const p = document.createElement('p');
+            p.textContent = meta.desc;
+            const action = link.querySelector('.trial-action');
+            if (action) link.insertBefore(p, action);
+            else link.appendChild(p);
+          }
+          if (meta.taptapUrl && !card.querySelector('.card-taptap-bar')) {
+            const bar = document.createElement('div');
+            bar.className = 'card-taptap-bar';
+            bar.innerHTML = `<a class="card-taptap-link" href="${meta.taptapUrl}" target="_blank" rel="noopener">前往 ${meta.taptapLabel || 'TapTap'} ↗</a>`;
+            card.appendChild(bar);
+          }
+        });
+      }
+
+      dockItems.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderHero(btn.dataset.slug);
+          resetTimer();
+        });
+      });
+
+      function resetTimer() {
+        clearInterval(timer);
+        const slugs = dockItems.map((b) => b.dataset.slug);
+        timer = setInterval(() => {
+          const idx = (slugs.indexOf(activeSlug) + 1) % slugs.length;
+          renderHero(slugs[idx]);
+        }, 7000);
+      }
+
+      heroQrBtn.addEventListener('click', () => {
+        const meta = gamesMeta[activeSlug];
+        modalTitle.textContent = `${meta ? meta.title : ''} · 手机扫码试玩`;
+        modalImg.src = `./play-qr/${activeSlug}.png`;
+        modal.classList.add('open');
+      });
+      modalClose.addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+      const filterBtns = [...document.querySelectorAll('.filter-btn')];
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#games .trial-card').forEach((card) => {
+            card.classList.toggle('is-hidden', f !== 'all' && card.dataset.category !== f);
+          });
+        });
+      });
+
+      enhanceCards();
+      renderHero(activeSlug);
+      resetTimer();
+
+      fetch('./games-meta.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((json) => {
+          if (json && json.games) {
+            gamesMeta = { ...FALLBACK_META, ...json.games };
+            enhanceCards();
+            renderHero(activeSlug);
+          }
+        })
+        .catch(() => {});
     })();
   </script>
 </body>

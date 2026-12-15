@@ -1,0 +1,80 @@
+{
+  "studio": {
+    "name": "小花的姐夫游戏工作室",
+    "enName": "FIVE PAWS STUDIO",
+    "taptapDeveloperUrl": "https://www.taptap.cn/developer/562932",
+    "contactEmail": "zhj001x@foxmail.com"
+  },
+  "games": {
+    "qinglian-nitian-jue": {
+      "slug": "qinglian-nitian-jue",
+      "title": "青莲逆天诀",
+      "subtitle": "东方水墨修仙 · 单手肉鸽割草",
+      "desc": "废柴外门弟子觉醒太古青莲系统，在手绘宣纸水墨长卷中单手御剑，百关十重仙域割草飞升、法宝洗炼与渡劫飞升。",
+      "cover": "./assets/promo-qinglian.jpg",
+      "category": "action",
+      "categoryLabel": "修仙割草",
+      "status": "主打大作 · 网页即玩",
+      "taptapUrl": "https://www.taptap.cn/app/1161150",
+      "taptapLabel": "TapTap 商店",
+      "accent": "#3dd6b5",
+      "highlights": ["100 关十重水墨仙域", "单手自动御剑与神通进化", "离线收益与长线境界突破"]
+    },
+    "zhenshilu": {
+      "slug": "zhenshilu",
+      "title": "镇尸录",
+      "subtitle": "清末茅山道术 · 命途牌组割草",
+      "desc": "融合民俗志怪、冥途掌柜牌组奇遇与单手割草生存。九图层手绘暗黑古村地图，四大职业携灵宠斩煞破局。",
+      "cover": "./assets/promo-zhenshilu.jpg",
+      "category": "action",
+      "categoryLabel": "民俗志怪",
+      "status": "最新上线 · TapTap 审核中",
+      "taptapUrl": "https://www.taptap.cn/app/1162163",
+      "taptapLabel": "TapTap 商店",
+      "accent": "#e07634",
+      "highlights": ["冥途牌组奇遇与天命四签", "10 大志怪主题 100 关", "四大道门职业与实机灵宠"]
+    },
+    "baizhan": {
+      "slug": "baizhan",
+      "title": "百战",
+      "subtitle": "中国古代像素军团 · 即时变阵",
+      "desc": "单手统率六大兵种与三大名将，即时切换圆盾、锋矢、雁行、鹤翼四大军阵，征战函谷关与赤壁等十大战场百关战役。",
+      "cover": "./assets/promo-baizhan.jpg",
+      "category": "strategy",
+      "categoryLabel": "古代战争",
+      "status": "新作上线 · 网页即玩",
+      "taptapUrl": "https://www.taptap.cn/app/1162195",
+      "taptapLabel": "TapTap 商店",
+      "accent": "#f0b932",
+      "highlights": ["六大兵种与四大即时军阵", "野战/护粮/夺旗/斩首/守城", "百关古战场与无尽演武"]
+    },
+    "doomsday-embers": {
+      "slug": "doomsday-embers",
+      "title": "末日余烬",
+      "subtitle": "废土生存探索 · 物资搜刮撤离",
+      "desc": "深入余烬废土城区，在危险步步逼近前规划搜刮路线、权衡背包负重与战斗风险，带回核心物资成功撤离。",
+      "cover": "./assets/promo-doomsday.jpg",
+      "category": "survival",
+      "categoryLabel": "末日生存",
+      "status": "经典试玩 · 网页即玩",
+      "taptapUrl": "",
+      "taptapLabel": "",
+      "accent": "#e04f3e",
+      "highlights": ["高张力废土探索搜刮", "物资负重与撤离点博弈", "快节奏单局突围体验"]
+    },
+    "jingye-game": {
+      "slug": "jingye-game",
+      "title": "荆夜：漫漫长夜",
+      "subtitle": "暗夜哥特冒险 · 装备流派构筑",
+      "desc": "提灯穿行荆棘长夜，战前自由整备行囊与技能流派构筑，迎战迷雾古堡与荒野深处的未知强敌。",
+      "cover": "./assets/promo-jingye.jpg",
+      "category": "strategy",
+      "categoryLabel": "暗夜策略",
+      "status": "TapTap 已上线",
+      "taptapUrl": "https://www.taptap.cn/app/1119808",
+      "taptapLabel": "TapTap 游玩",
+      "accent": "#8c7bff",
+      "highlights": ["暗黑童话哥特美术风格", "自由装备与流派构筑", "网页试玩 + TapTap 小游戏"]
+    }
+  }
+}
