@@ -167,7 +167,7 @@
         <div class="hud-row">
           <div class="hud-stage-pill" id="hud-stage">第1夜 · 荒村义庄</div>
           <div class="hud-timer" id="hud-timer">00:00</div>
-          <button id="btn-pause" class="icon-btn small"><svg class="ico"><use href="#ico-pause"></use></svg></button>
+          <button id="btn-pause" class="icon-btn small" aria-label="暂停"><svg class="ico"><use href="#ico-pause"></use></svg></button>
         </div>
         <div class="exp-bar-wrap">
           <div id="hud-exp-fill" class="exp-bar-fill"></div>
@@ -183,10 +183,8 @@
           <img id="boss-portrait" alt=""><div id="boss-bar-name" class="boss-name">千年旱魃尸王</div>
           <div class="boss-track"><div id="boss-bar-fill" class="boss-fill"></div></div>
         </div>
+        <div id="battle-banner" class="battle-banner hidden"></div>
       </div>
-
-      
-      <div id="battle-banner" class="battle-banner hidden"></div>
 
       
       <div id="dealer-quip" class="dealer-quip hidden">
@@ -238,7 +236,7 @@
 
     
     <div id="modal-levelup" class="modal-backdrop hidden">
-      <div class="scroll-modal">
+      <div class="scroll-modal reward-modal">
         <h3 id="lvl-title" class="plaque-title">道行精进 · 敕选法器</h3>
         <div id="lvl-cards" class="upgrade-list"></div>
         <button id="btn-reroll-ad" class="ad-btn"><svg class="ico xs"><use href="#ico-ad"></use></svg> 免费换一批（激励道符）</button>
@@ -278,7 +276,7 @@
       <div class="scroll-modal drawer-modal">
         <div class="drawer-head">
           <h3 id="drawer-title" class="plaque-title">百关镇尸图</h3>
-          <button id="btn-close-drawer" class="close-seal-btn">✕</button>
+          <button id="btn-close-drawer" class="close-seal-btn" aria-label="关闭">✕</button>
         </div>
         <div id="drawer-body" class="drawer-body"></div>
       </div>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="gold" x2="0.6" y2="1">
+      <stop stop-color="#fff4b7"/><stop offset=".3" stop-color="#db9d48"/>
+      <stop offset=".62" stop-color="#86511f"/><stop offset=".8" stop-color="#ffe29a"/><stop offset="1" stop-color="#a5662b"/>
+    </linearGradient>
+  </defs>
+  <path fill="none" stroke="#361e12" stroke-width="7" d="M4 4H92V92H4Z"/>
+  <path fill="none" stroke="#d99e56" stroke-width="2" d="M3 3H93V93H3Z"/>
+  <path fill="none" stroke="#ffdf89" stroke-width="1" d="M6.5 6.5H89.5V89.5H6.5Z"/>
+  <g transform="rotate(0 48 48)">
+    <path fill="#361e12" stroke="url(#gold)" stroke-width="2" d="M1 29V10L10 1H29L23 7H15L7 15V23Z"/>
+    <path fill="url(#gold)" d="M5 29C16 21 6 16 16 10Q12 16 17 17Q21 13 27 14Q18 16 18 23C16 31 9 26 13 22Q13 25 15 23Q16 21 14 20C9 19 14 29 5 29Z"/>
+    <path fill="url(#gold)" d="M11 10L18 8L12 13L8 18Z M19 16Q29 15 31 6Q21 9 19 16Z"/>
+    <path fill="#efc167" d="M20 20L27 22L23 23L22 27Z"/>
+    <path fill="#ae3022" stroke="#ffdb83" d="M5 10L10 5L15 6L6 15Z"/>
+  </g>
+  <g transform="rotate(90 48 48)">
+    <path fill="#361e12" stroke="url(#gold)" stroke-width="2" d="M1 29V10L10 1H29L23 7H15L7 15V23Z"/>
+    <path fill="url(#gold)" d="M5 29C16 21 6 16 16 10Q12 16 17 17Q21 13 27 14Q18 16 18 23C16 31 9 26 13 22Q13 25 15 23Q16 21 14 20C9 19 14 29 5 29Z"/>
+    <path fill="url(#gold)" d="M11 10L18 8L12 13L8 18Z M19 16Q29 15 31 6Q21 9 19 16Z"/>
+    <path fill="#efc167" d="M20 20L27 22L23 23L22 27Z"/>
+    <path fill="#ae3022" stroke="#ffdb83" d="M5 10L10 5L15 6L6 15Z"/>
+  </g>
+  <g transform="rotate(180 48 48)">
+    <path fill="#361e12" stroke="url(#gold)" stroke-width="2" d="M1 29V10L10 1H29L23 7H15L7 15V23Z"/>
+    <path fill="url(#gold)" d="M5 29C16 21 6 16 16 10Q12 16 17 17Q21 13 27 14Q18 16 18 23C16 31 9 26 13 22Q13 25 15 23Q16 21 14 20C9 19 14 29 5 29Z"/>
+    <path fill="url(#gold)" d="M11 10L18 8L12 13L8 18Z M19 16Q29 15 31 6Q21 9 19 16Z"/>
+    <path fill="#efc167" d="M20 20L27 22L23 23L22 27Z"/>
+    <path fill="#ae3022" stroke="#ffdb83" d="M5 10L10 5L15 6L6 15Z"/>
+  </g>
+  <g transform="rotate(270 48 48)">
+    <path fill="#361e12" stroke="url(#gold)" stroke-width="2" d="M1 29V10L10 1H29L23 7H15L7 15V23Z"/>
+    <path fill="url(#gold)" d="M5 29C16 21 6 16 16 10Q12 16 17 17Q21 13 27 14Q18 16 18 23C16 31 9 26 13 22Q13 25 15 23Q16 21 14 20C9 19 14 29 5 29Z"/>
+    <path fill="url(#gold)" d="M11 10L18 8L12 13L8 18Z M19 16Q29 15 31 6Q21 9 19 16Z"/>
+    <path fill="#efc167" d="M20 20L27 22L23 23L22 27Z"/>
+    <path fill="#ae3022" stroke="#ffdb83" d="M5 10L10 5L15 6L6 15Z"/>
+  </g>
+</svg>
