@@ -1,6 +1,9 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0910">
   <title>镇尸录 · 茅山道术×命运牌组割草</title>
   <link rel="icon" href="./assets/media/a0dec58ac7ca42dcfdf13c8aafcc9336013e2e6dc9916a5a47ee9c413e58ff85.svg">
   
@@ -100,18 +103,22 @@
       
       <div id="guide-bar" class="guide-banner">
         <span class="guide-dot"></span>
-        <span id="guide-text">新手指引：点击「启程镇煞」，先抽一张命途奇遇牌，再单手拖动摇杆斩杀尸王！</span>
+        <span id="guide-text">新手指引：点击「启程镇煞」，30秒内必满绝技清屏斩尸！</span>
+      </div>
+      <div id="d1-preview" class="d1-preview-bar" data-open="seven-day">
+        <span class="d1-tag">次日回流礼</span>
+        <span id="d1-preview-text">明日登录即领【朱砂淬剑礼】450铜钱 + 40灵玉</span>
       </div>
 
       
       <div class="side-actions left">
-        <button class="side-btn" data-open="patrol"><svg class="ico"><use href="#ico-coin"></use></svg><span>巡夜礼</span></button>
+        <button class="side-btn" id="btn-patrol-side" data-open="patrol"><span id="dot-patrol" class="red-dot"></span><svg class="ico"><use href="#ico-coin"></use></svg><span>巡夜礼</span></button>
         <button class="side-btn" data-open="achievements"><svg class="ico"><use href="#ico-deck"></use></svg><span>悬赏录</span></button>
       </div>
 
       
       <div class="side-actions">
-        <button class="side-btn" data-open="seven-day"><svg class="ico"><use href="#ico-gift"></use></svg><span>七日礼</span></button>
+        <button class="side-btn" id="btn-7day-side" data-open="seven-day"><span id="dot-7day" class="red-dot"></span><svg class="ico"><use href="#ico-gift"></use></svg><span>七日礼</span></button>
         <button class="side-btn" data-open="endgame"><svg class="ico"><use href="#ico-talent"></use></svg><span>轮回劫</span></button>
         <button class="side-btn" data-open="codex"><svg class="ico"><use href="#ico-codex"></use></svg><span>志怪录</span></button>
         <button class="side-btn" id="btn-ad-coins"><svg class="ico"><use href="#ico-ad"></use></svg><span>赠铜钱</span></button>
@@ -251,11 +258,14 @@
     <div id="modal-result" class="modal-backdrop hidden">
       <div class="scroll-modal compact-modal">
         <h3 id="res-title" class="plaque-title">镇煞成功</h3>
+        <div id="res-hook-callout" class="hook-callout hidden"></div>
         <div id="res-summary" class="res-summary"></div>
+        <div id="res-d1-tip" class="d1-settle-tip">明日登录领【朱砂淬剑礼】：450铜钱 + 40灵玉 · 离线巡夜收益持续累积中</div>
         <div class="modal-btn-col">
-          <button id="btn-ad-revive" class="ad-btn hidden"><svg class="ico xs"><use href="#ico-ad"></use></svg> 天师借命原地满血复活</button>
+          <button id="btn-ad-revive" class="ad-btn hidden"><svg class="ico xs"><use href="#ico-ad"></use></svg> 满血复活 + 攻击翻倍（当场反杀）</button>
+          <button id="btn-quick-upgrade" class="primary-seal-btn compact hidden">一键强化法器（+30%战力复仇）</button>
           <button id="btn-ad-double" class="ad-btn hidden"><svg class="ico xs"><use href="#ico-ad"></use></svg> 领取双倍功德铜钱</button>
-          <button id="btn-res-next" class="primary-seal-btn compact">返回道观</button>
+          <button id="btn-res-next" class="ghost-btn">返回道观</button>
         </div>
       </div>
     </div>
