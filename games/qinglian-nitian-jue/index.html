@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<!DOCTYPE html><html data-language-pending="" lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>青莲逆天诀 · 东方水墨修仙割草</title>
@@ -226,9 +226,10 @@
       <header class="top-bar">
         <div class="top-row-main">
           <div class="player-badge" id="btn-open-realm-top">
-            <span class="realm-tag" id="ui-realm-tag">炼气初期</span>
+            <span class="realm-tag" id="ui-realm-tag">炼体初期</span>
             <div class="power-line">战力 <strong id="ui-power">0</strong></div>
           </div>
+          <select id="language" class="btn-sm"></select>
           <button type="button" id="mixer" class="btn-sm">音量</button>
           <button type="button" id="mute" class="icon-mini" aria-label="声音开关">
             <svg class="ui-ico"><use href="#ico-sound-on"></use></svg>
@@ -273,9 +274,9 @@
 
       
       <aside class="side-rail right-rail">
-        <button type="button" class="rail-btn" data-tab="arts" id="btn-quick-break">
+        <button type="button" class="rail-btn" data-tab="realm" id="btn-quick-break">
           <span class="rail-ico"><svg class="ui-ico md"><use href="#ico-break"></use></svg></span>
-          <span class="rail-lbl">渡劫突破</span>
+          <span class="rail-lbl">境界突破</span>
           <i class="red-dot" id="dot-break"></i>
         </button>
         <button type="button" class="rail-btn" data-tab="market" id="btn-quick-gacha">
@@ -319,6 +320,7 @@
 
         
         <section id="tab-equip" class="tab-panel drawer-panel"></section>
+        <section id="tab-realm" class="tab-panel drawer-panel"></section>
         
         <section id="tab-arts" class="tab-panel drawer-panel"></section>
         
@@ -331,7 +333,8 @@
       <nav class="bottom-nav" aria-label="主功能导航">
         <button type="button" class="nav-btn active" data-tab="home"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-peak"></use></svg></span><span>修行</span></button>
         <button type="button" class="nav-btn" data-tab="equip"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-sword"></use></svg></span><span>法宝</span><i class="red-dot" id="dot-equip"></i></button>
-        <button type="button" class="nav-btn" data-tab="arts"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-taiji"></use></svg></span><span>功法</span><i class="red-dot" id="dot-arts"></i></button>
+        <button type="button" class="nav-btn" data-tab="realm"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-break"></use></svg></span><span>境界</span><i class="red-dot" id="dot-realm"></i></button>
+        <button type="button" class="nav-btn" data-tab="arts"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-taiji"></use></svg></span><span>功法</span></button>
         <button type="button" class="nav-btn" data-tab="world"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-map"></use></svg></span><span>仙域</span></button>
         <button type="button" class="nav-btn" data-tab="market"><span class="nav-ico"><svg class="ui-ico md"><use href="#ico-lantern"></use></svg></span><span>坊市</span></button>
       </nav>
@@ -362,6 +365,7 @@
       <div id="boss-bar" class="boss-bar hidden">
         <div class="boss-name-row"><span id="boss-name">妖王</span><span id="boss-hp-text">100%</span></div>
         <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
+        <div id="boss-cue"></div>
       </div>
 
       
@@ -371,7 +375,7 @@
       <div id="battle-skills-bar" class="battle-skills-bar"></div>
 
       
-      <div id="battle-hint" class="battle-hint"><svg class="ui-ico sm"><use href="#ico-touch"></use></svg>单手拖动任意处走位 · 自动御剑斩妖</div>
+      <div id="battle-hint" class="battle-hint"><svg class="ui-ico sm"><use href="#ico-touch"></use></svg>拖动走位 · 踏入阵法得增益 · 躲开红圈</div>
     </div>
 
     
