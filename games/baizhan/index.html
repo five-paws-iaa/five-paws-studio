@@ -1,6 +1,6 @@
 <!DOCTYPE html><html data-language-pending="" lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#140d0a">
@@ -30,10 +30,10 @@
             <div class="xp-track"><div id="hud-xp-fill" class="xp-fill"></div></div>
             <span id="hud-rations"></span>
           </div>
-          <div id="hud-objective" class="hud-objective">野战破阵进度 0%</div>
-          <div id="hud-formation"></div>
-          <div id="hud-intel"></div>
-          <div id="hud-march"></div>
+          <div id="hud-objective" class="hud-objective">破阵 0%</div>
+          <div id="hud-formation" class="hidden"></div>
+          <div id="hud-intel" class="hidden"></div>
+          <div id="hud-march" class="hidden"></div>
           <div id="hud-synergies" class="synergy-row"></div>
         </div>
 
@@ -101,38 +101,36 @@
         </div>
 
         <div class="title-emblem">
-          <div class="seal-tag">原创中式像素军团战争</div>
+          <div class="seal-tag">中式像素军团</div>
           <h1 class="game-title">百 战</h1>
-          <p class="game-subtitle">十方古战场 · 百关征伐 · 铁血军阵</p>
           <div id="asset-load-bar" class="asset-load-bar">
-            <span id="asset-load-text">加载像素军阵资产...</span>
+            <span id="asset-load-text">加载资产...</span>
             <div class="xp-track"><div id="asset-load-fill" class="xp-fill"></div></div>
           </div>
         </div>
 
-        <div class="stage-preview-card">
-          <small id="save-notice" hidden="">当前预览无法保存进度，刷新后将重置</small>
+        <div class="title-bottom-dock">
+        <div class="stage-preview-card compact-stage-card">
+          <small id="save-notice" hidden="">预览模式暂不存档</small>
           <div class="preview-header">
-            <span id="home-chapter-tag" class="chapter-pill">第1周目·平乱 · 第1章</span>
-            <span id="home-progress-tag" class="progress-pill">进度 1/100</span>
+            <span id="home-chapter-tag" class="chapter-pill">第1周目 · 第1章</span>
+            <span id="home-progress-tag" class="progress-pill">1/100</span>
           </div>
-          <div id="home-stage-title" class="preview-title">第1关 · 函谷关隘·前哨探马</div>
-          <div id="home-stage-desc" class="preview-desc">敌军情报：关东义军与铁甲守军 · 关底敌将：镇关都尉·庞德海</div>
+          <div id="home-stage-title" class="preview-title">第1关 · 函谷关隘</div>
+          <div id="home-stage-desc" class="preview-desc hidden"></div>
           <div class="preview-general-row">
             <div class="preview-general-info">
-              <img id="home-general-portrait" class="portrait-mini" src="./assets/media/8f9e430e4209436eeceb47505346a206419e3ad11bc9aa51efb1497599975120.png" alt="主将头像">
-              <span>出征主将：<b id="home-general-name">镇北骠骑将军·霍云</b></span>
+              <img id="home-general-portrait" class="portrait-mini" src="./assets/media/8f9e430e4209436eeceb47505346a206419e3ad11bc9aa51efb1497599975120.png" alt="主将">
+              <span><b id="home-general-name">霍云</b></span>
             </div>
-            <button type="button" id="btn-quality" class="mini-btn">画质：高</button>
-          </div>
-          <div class="retention-bar">
-            <div id="home-tomorrow-tip" class="tomorrow-tip">明日登录预告：领铁匠赏银 380铜钱 · 第7日送名将【李玄】</div>
             <button type="button" id="btn-claim-offline" class="offline-btn hidden">
               <img class="ui-ico" src="./assets/media/75412008b50217e076bfd77d1547f89c1013566b231b4e835ea90ee7f0dd7bdf.png" alt="离线军饷">
-              <span id="offline-btn-text">离线军饷 +50</span>
+              <span id="offline-btn-text">+50</span>
               <span class="red-dot"></span>
             </button>
+            <button type="button" id="btn-quality" class="mini-btn">画质：高</button>
           </div>
+          <div id="home-tomorrow-tip" class="tomorrow-tip hidden"></div>
         </div>
 
         <div class="title-actions">
@@ -149,6 +147,7 @@
             <button type="button" id="btn-open-levels" class="btn-secondary-war"><img class="ui-ico" src="./assets/media/d5e40fff88e802ffe4795cce80b9097b9cf0bbea2ab89a6acb3428d4085e0d9b.png" alt="舆图"> 舆图</button>
             <button type="button" id="btn-open-honors" class="btn-secondary-war"><img class="ui-ico" src="./assets/media/ec200cc517291f139d54fdb95ec2f34561eea2f7cd655341af25a2450071af75.png" alt="功勋"> 功勋<span id="honors-dot" class="red-dot hidden"></span></button>
           </div>
+        </div>
         </div>
       </div>
 
@@ -185,7 +184,7 @@
               <div class="section-label" style="text-align:left">本战军团战功榜（输出占比）</div>
               <div id="result-dps-list" class="dps-list"></div>
             </div>
-            <div id="result-tomorrow-tip" class="tomorrow-tip" style="text-align:center">明日登录预告：领次日军饷，第7日免费解锁名将【飞将李玄】</div>
+            <div id="result-tomorrow-tip" class="tomorrow-tip hidden"></div>
           </div>
           <div class="result-actions">
             <button type="button" id="btn-revive-ad" class="btn-iaa hidden"><img class="ui-ico" src="./assets/media/65e1bbfd2851a980ad753ccdddf77369fb37feccadf0b924875a5fb6affaa634.png" alt="援军"> 召唤精锐援军 + 全军回血强攻（攻击×2）</button>
@@ -214,26 +213,15 @@
               <output for="effects-volume" id="effects-value"></output>
             </div>
             <div class="codex-box">
-              <div class="codex-title">兵种专精</div>
+              <div class="codex-title">克制速查</div>
+              <div class="codex-line">矛▶骑/盾 · 盾▶弓 · 骑▶弓/步 · 弓▶步 · 弩▶盾/将</div>
+              <div class="codex-title">预警速查</div>
+              <div class="codex-line">红圈撤离 · 绿圈守卫 · 破绽增伤 35%</div>
+              <span id="codex-mobile" class="hidden"></span>
+              <span id="codex-stop" class="hidden"></span>
               <div id="codex-orders" class="codex-line"></div>
-              <div class="codex-title">敌将招式</div>
-              <div class="codex-line">破军躲红圈，截路时折返，断后时带弓弩离开。围城只伤红环，留在绿心或撤到环外。落点锁定后不会追人。主将应对成功时，敌将露出破绽，直接伤害提高35%。</div>
-              <div class="codex-line">绿圈亮起时，主将进圈守住粮车、帅旗或烽火台。失守会损失耐久或停射5秒。护粮只看粮车抵达，双雄须分别击败，无尽击退敌将后继续下一波。</div>
-              <div class="codex-title">行军与补给</div>
-              <div class="codex-line">骑兵最快，随后是长矛、旗官、重盾、弓兵、连弩。锋矢阵双骑分翼突进，急转会拉开队伍。离阵过远主将会减速，松手可让士兵加快归队。</div>
-              <div class="codex-line">驰道和木桥提速 10%，涉水只剩 38% 速度。鹿角挡住双方箭矢，骑兵过障更慢。</div>
-              <div class="codex-line">弓弩多会拖慢军团，移动射速为驻足的 <span id="codex-mobile">58%</span>。追骑优先突袭弓弩，追骑额外抵消 40% 弓弩伤害，盾矛拦截可暂时破除。留意队长的红圈。</div>
-              <div class="codex-line">受损后回大本营停留 2 秒，治疗军团并增援盾矛。军需官处连续驻守 3 秒可获铜钱、援军和治疗，并补回一次营地整补。出圈重新计时。</div>
-              <div class="codex-line">第21关起，兵多耗粮快。缺粮会减慢出手，削弱旗官治疗。军需可补2粮，最多3粮。夹击前击败鼓手可补1粮、减少2名追兵，并解除附近敌军的攻速与减伤加成。第41关起，见橙圈及时转向。</div>
-              <div class="codex-line">第二章起敌将披甲。躲开红圈或守住绿圈，趁破绽集中反击。破军、截路、断后若命中主将，落点会再烧两次，立即离开。第四章起守旗需进绿圈拦截。截将出现后贴车行军，脱队4秒起粮车持续受损。</div>
-              <div class="codex-title">兵种克制 · 优先攻击射程内的优势目标</div>
-              <div class="codex-line">长矛克骑兵、重盾，还能截停骑兵<span id="codex-stop">半秒</span></div>
-              <div class="codex-line">重盾克弓兵，骑兵克弓兵、步兵</div>
-              <div class="codex-line">弓兵克步兵，连弩克重盾、敌将</div>
-              <div class="codex-line">精锐、冲车算重盾，鼓手算弓兵，投石车算敌将</div>
-              <div class="codex-line">克制增伤38%。弓兵打重盾、弓弩打骑兵、长矛打弓兵时伤害降低22%。</div>
               <div id="codex-trial" class="codex-line"></div>
-              <div class="codex-title" style="margin-top:8px">军阵速查</div>
+              <div class="codex-title" style="margin-top:6px">军阵速查</div>
               <div id="codex-forms"></div>
             </div>
           </div>
@@ -336,7 +324,7 @@
       </div>
 
       
-      <div id="briefing-modal" class="modal hidden">
+      <div id="briefing-modal" class="modal cinematic-briefing hidden">
         <div class="modal-panel compact-panel briefing-panel">
           <div class="modal-badge">战前军情简报</div>
           <h2 id="briefing-title">第一章 · 兵出函谷关</h2>
@@ -347,6 +335,13 @@
           <button type="button" id="btn-briefing-go" class="btn-primary-war">擂 鼓 开 战</button>
         </div>
       </div>
+
+      
+      <div id="cinematic-bars" class="cinematic-bars" aria-hidden="true">
+        <div class="cinematic-bar top"></div>
+        <div class="cinematic-bar bottom"></div>
+      </div>
+      <div id="scene-transition-veil" class="scene-transition-veil" aria-hidden="true"></div>
 
 
     </div>
