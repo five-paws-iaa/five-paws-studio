@@ -374,6 +374,27 @@
       <div id="battle-skills-bar" class="battle-skills-bar"></div>
 
       
+      <button type="button" id="b-minimap-hit" class="b-minimap-hit" aria-label="展开战局全图"></button>
+
+      
+      <div id="battle-map-overlay" class="battle-map-overlay hidden">
+        <div class="battle-map-sheet">
+          <div class="battle-map-head">
+            <span id="bm-title">战局全图</span>
+            <span id="bm-shrines" style="color:var(--gold)">奇遇 0/26</span>
+          </div>
+          <canvas id="battle-fullmap-canvas" width="272" height="272"></canvas>
+          <div class="battle-map-legend">
+            <span><i class="bm-ico bm-ico-chest"></i>秘境箱</span>
+            <span><i class="bm-ico bm-ico-ward"></i>回春·护身</span>
+            <span><i class="bm-ico bm-ico-stele"></i>剑意·雷台</span>
+            <span><i class="bm-ico bm-ico-boss"></i>首领</span>
+          </div>
+          <div class="battle-map-tip">点击任意处继续战斗</div>
+        </div>
+      </div>
+
+      
       <div id="battle-hint" class="battle-hint"><svg class="ui-ico sm"><use href="#ico-touch"></use></svg>拖动走位 · 躲开红圈</div>
     </div>
 
