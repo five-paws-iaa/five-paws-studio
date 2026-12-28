@@ -75,6 +75,18 @@
       "taptapLabel": "TapTap 游玩",
       "accent": "#8c7bff",
       "highlights": ["暗黑童话哥特美术风格", "自由装备与流派构筑", "网页试玩 + TapTap 小游戏"]
+    },
+    "deep-strike": {
+      "slug": "deep-strike",
+      "title": "镐破深脉",
+      "subtitle": "弹射挖矿 · 符文构筑",
+      "desc": "松手投镐，借墙反弹。等镐尖飞到炸矿上方，点一下俯冲，引爆整片矿脉。沿途搭配符文，接住飞回的镐子反击守卫。",
+      "cover": "./assets/promo-deep-strike.jpg",
+      "category": "action",
+      "categoryLabel": "弹射挖矿",
+      "status": "网页试玩",
+      "accent": "#16a697",
+      "highlights": ["12 个矿区，60 层矿道", "爆破与折射等符文组合", "每日矿脉与守卫连战"]
     }
   }
 }
