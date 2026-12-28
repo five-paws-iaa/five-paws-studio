@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title></title><link rel="icon" href="./assets/media/54bdfcf66f9958244a2d718b7d1491c33461ce5e2126eb5c5b5c84d5437756c7.svg"><link rel="stylesheet" href="./assets/game.min.css"></head>
+<body><canvas id="game"></canvas>
+<main id="shell" hidden="">
+<header>
+<button id="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fdf3bf" d="M6 13L19 4L33 12V29H6Z"></path><path fill="#fcad56" d="M4 14L19 24L34 14V31H4Z"></path><path d="M4 31L15 22M34 31L23 22"></path><circle cx="19" cy="23" r="4" fill="#ed5839"></circle></svg><span id="count"></span></button>
+<div><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#90d573" d="M4 25Q6 9 30 11Q23 30 4 25Z"></path><path d="M4 25L23 15"></path><path fill="#ffafab" d="M18 14Q11 12 13 3L20 7L25 1L27 8L35 7Q33 18 18 14Z"></path></svg><h1 data-copy="title"></h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#90d573" d="M4 25Q6 9 30 11Q23 30 4 25Z"></path><path d="M4 25L23 15"></path><path fill="#ffafab" d="M18 14Q11 12 13 3L20 7L25 1L27 8L35 7Q33 18 18 14Z"></path></svg></div><strong id="chapter"></strong></div>
+<button id="gear"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ffeabb" d="M3 8Q12 5 19 11Q26 5 35 8V30Q27 26 19 33Q11 26 3 30Z"></path><path d="M19 11V33M7 14L14 15M7 19L14 20M24 15L31 14M24 20L31 19"></path></svg><span data-copy="settings"></span></button>
+</header>
+<div id="modes" role="group">
+<button id="story"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ffd278" d="M3 8H35V31H3Z"></path><path fill="#fff2c4" d="M3 8L19 23L35 8Z"></path><circle cx="19" cy="22" r="4" fill="#ef6441"></circle></svg><span data-copy="story"></span></button>
+<button id="endless"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#153e44" stroke-width="8" d="M19 19C-1 -8 -1 46 19 19S39 46 19 19Z"></path><path stroke="#8ee6c2" stroke-width="4" d="M19 19C-1 -8 -1 46 19 19S39 46 19 19Z"></path></svg><span data-copy="endless"></span></button>
+<button id="daily"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="28" height="27" rx="5" fill="#fff2c4"></rect><path fill="#ff8260" d="M5 15V7H33V15Z"></path><path d="M12 3V10M26 3V10"></path><path stroke="#33925f" stroke-width="4" d="M12 24L17 28L26 19"></path></svg><span data-copy="daily"></span></button>
+</div>
+<span id="storage" hidden=""></span><div id="field"></div>
+<footer>
+<div id="strip"><b id="left"></b><span id="steps"></span></div>
+<div id="notice" role="status"></div>
+<nav>
+<button id="undo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#aff2cf" d="M3 16L17 4V12C40 11 41 32 16 34Q35 23 17 21V28Z"></path><path stroke="#fffbe3" d="M9 16L14 12"></path></svg><span data-copy="undo"></span></button>
+<button id="reset"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#89e8e0" d="M8 9Q22 -3 33 12C46 35 9 48 4 23L11 22C15 36 34 26 27 15Q22 8 14 14L19 19L3 18V3Z"></path><path stroke="#fff6cb" d="M21 7Q28 8 31 15"></path></svg><span data-copy="reset"></span></button>
+<button id="hint"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#ffdc62" d="M14 28C14 22 6 21 7 13C9 -2 32 0 31 15C31 21 24 23 24 28Z"></path><path fill="#90ded4" d="M13 28H25L22 35H16Z"></path><path stroke="#fff9e9" stroke-width="3" d="M12 14Q13 8 19 8"></path><path d="M18 27L16 18L20 21L24 17L21 27"></path></svg><span data-copy="hint"></span></button>
+<button id="charge" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="18" cy="31" rx="16" ry="4" fill="#75bf58"></ellipse><path fill="#fffece" d="M5 27Q6 2 26 9L28 3L36 18L20 21L23 15Q13 11 5 27Z"></path><path stroke="#be5727" d="M2 13L6 9M10 5L12 2"></path></svg><span data-copy="charge"></span></button>
+</nav>
+</footer></main>
+<div id="veil" hidden=""><section role="dialog" aria-modal="true" aria-labelledby="heading">
+<div class="stamp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#eb6943" d="M9 22L4 36L14 32L18 37L22 23L25 37L29 32L36 35L29 18Z"></path><circle cx="19" cy="17" r="15" fill="#ffcc63"></circle><circle cx="19" cy="17" r="12" fill="#ea663b"></circle><path fill="#fff2c3" d="M9 11H29V24H9Z"></path><path d="M9 11L19 19L29 11"></path></svg></div>
+<h2 id="heading"></h2><p id="detail"></p>
+<div id="legend" hidden=""></div><button id="jump" hidden=""></button><div id="pages" hidden=""><button id="prev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#f7b84f" d="M29 5L9 19L29 34L23 19Z"></path></svg></button><b id="part"></b><button id="nextPage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" stroke="#563e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#f7b84f" d="M9 5L29 19L9 34L15 19Z"></path></svg></button></div>
+<div id="levels" hidden=""></div>
+<div id="mix" hidden="">
+<label><span data-copy="music"></span><input id="music" type="range" min="0" max="100"></label>
+<label><span data-copy="fx"></span><input id="fx" type="range" min="0" max="100"></label></div>
+<div id="report" hidden=""></div>
+<button id="copy" hidden=""></button>
+<button id="primary"></button>
+<button id="watch" data-copy="watch" hidden=""></button><button id="back"></button>
+</section></div>
+
+<script type="module" src="./assets/game.min.js"></script></body></html>
