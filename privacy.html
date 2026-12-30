@@ -104,7 +104,7 @@
         <dt>隐私联系邮箱</dt>
         <dd><a href="mailto:zhj001x@foxmail.com">zhj001x@foxmail.com</a></dd>
         <dt>更新与生效日期</dt>
-        <dd><time datetime="2026-12-14">2026年12月14日</time></dd>
+        <dd><time datetime="2026-12-30">2026年12月30日</time></dd>
       </dl>
 
       <section>
@@ -119,13 +119,22 @@
 
       <section>
         <h2>二、宿主平台与可选第三方 SDK 服务</h2>
-        <p>在部分游戏版本（如安卓客户端或已接入平台能力的版本）中，首次启动时你可以分别选择是否开启统计和广告服务，也可以点击「全部关闭」继续游玩；游戏仅根据你保存的授权选择初始化并启用相应服务。</p>
+        <p>请按你实际使用的游戏版本阅读。TapTap 小游戏通过平台提供的接口使用服务，原生客户端则可能直接集成 SDK。两种版本的启动方式和设置入口有所不同。</p>
+        <h3>TapTap 小游戏与 H5 宿主服务</h3>
+        <p>例如《再来亿组！》的 TapTap H5 版使用易玩（上海）网络科技有限公司提供的 TapTap 宿主接口。普通浏览器没有这些接口时，游戏不会通过这些接口上报事件或请求广告。</p>
+        <ul>
+          <li><strong>TapDB 统计。</strong>游戏启动时会尝试报告启动事件。开始游戏、完成或失败、出现广告机会及处理奖励时，游戏会按事件发送版本、语言、模式、关卡或阶段、事件及会话编号、单局编号、广告点位、机会和请求编号、结果、用时或错误原因。这些编号用于关联同一次操作，帮助我们分析使用情况、排查故障和核对奖励。即使你不看广告，也可能记录广告入口是否出现或可用。</li>
+          <li><strong>激励视频。</strong>主动点选观看后，游戏才通过 TapTap 请求视频。平台及其广告服务方可能处理设备、网络、应用及广告交互信息，用于投放、效果统计和反作弊。游戏根据播放、关闭或失败回调判断是否发奖。你可以不看广告，继续免费游玩。详见<a href="https://developer.taptap.cn/minigameapidoc/dev/tutorial/open-capabilities/ad/rewarded-video-ad/" target="_blank" rel="noopener noreferrer">平台激励视频说明</a>。</li>
+          <li><strong>存储与管理。</strong>存档和本地奖励记录保存在当前设备。我们使用平台报表核对上述事件，不另建游戏账号数据库。清除本地存档不会删除已发送的记录。平台侧保存和删除规则见下方服务说明，可通过平台隐私设置或本页邮箱提出管理请求。</li>
+        </ul>
+        <h3>宿主基础服务与直接集成的 SDK</h3>
+        <p>在提供独立授权选项的客户端版本中，你可以在首次启动时分别选择统计和广告服务，或选择「全部关闭」继续游玩。以下原生 SDK 说明仅适用于实际集成相应 SDK 的版本。</p>
         <ul>
           <li><strong>宿主平台基础服务（如 TapTap 小游戏）：</strong>当你通过 TapTap 等平台游玩时，平台账号登录、实名认证、未成年人防沉迷校验及容器运行保障由对应宿主平台依据其平台隐私政策独立处理，详见 <a href="https://www.taptap.cn/doc/privacy-policy" target="_blank" rel="noopener noreferrer">TapTap 隐私政策</a>。</li>
-          <li><strong>TapDB 统计：</strong>由易玩（上海）网络科技有限公司提供。开启后，SDK 处理设备标识、设备及网络信息和应用活跃数据，用于统计活跃设备和游玩时长以及兼容性排查。详见 <a href="https://developer.taptap.cn/docs/sdk/start/agreement/" target="_blank" rel="noopener noreferrer">TapSDK 隐私政策</a> 和 <a href="https://developer.taptap.cn/docs/sdk/start/compliance/" target="_blank" rel="noopener noreferrer">数据分析合规使用说明</a>。</li>
-          <li><strong>TapADN 激励视频：</strong>由上海艾得蒽数字科技有限公司及其关联方提供。你同意并开启广告服务后，游戏才初始化 SDK；仅在你主动选择观看时，游戏才请求激励视频。SDK 可能处理基础设备信息、网络信息、应用信息及广告交互信息，用于广告投放、效果统计和反作弊；个性化广告默认关闭。详见 <a href="https://ssp.dirichlet.cn/docs/agreement/" target="_blank" rel="noopener noreferrer">TapADN SDK 隐私政策</a>。</li>
+          <li><strong>TapDB 统计（原生 SDK）：</strong>由易玩（上海）网络科技有限公司提供。开启后，SDK 处理设备标识、设备及网络信息和应用活跃数据，用于统计活跃设备和游玩时长以及兼容性排查。详见 <a href="https://developer.taptap.cn/docs/sdk/start/agreement/" target="_blank" rel="noopener noreferrer">TapSDK 隐私政策</a> 和 <a href="https://developer.taptap.cn/docs/sdk/start/compliance/" target="_blank" rel="noopener noreferrer">数据分析合规使用说明</a>。</li>
+          <li><strong>TapADN 激励视频（原生 SDK）：</strong>由上海艾得蒽数字科技有限公司及其关联方提供。你同意并开启广告服务后，游戏才初始化 SDK；仅在你主动选择观看时，游戏才请求激励视频。SDK 可能处理基础设备信息、网络信息、应用信息及广告交互信息，用于广告投放、效果统计和反作弊；个性化广告默认关闭。详见 <a href="https://ssp.dirichlet.cn/docs/agreement/" target="_blank" rel="noopener noreferrer">TapADN SDK 隐私政策</a>。</li>
         </ul>
-        <p>上述可选服务需要使用网络连接。第三方 SDK 的具体信息处理范围、保存规则及联系方式以各自隐私政策为准。除法律法规要求或经你明确授权外，我们不会向任何无关第三方出售、出租或共享你的个人信息。</p>
+        <p>上述在线服务需要使用网络连接。第三方 SDK 的具体信息处理范围、保存规则及联系方式以各自隐私政策为准。除法律法规要求或经你明确授权外，我们不会向任何无关第三方出售、出租或共享你的个人信息。</p>
       </section>
 
       <section>
