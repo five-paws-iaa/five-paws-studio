@@ -1,37 +1,40 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="小花的姐夫游戏工作室（Five Paws Studio），两个人，三只猫，一起做好玩的游戏。免费在线试玩青莲逆天诀、镇邪录、百战、烬城撤离和荆夜。">
+  <meta name="description" content="小花的姐夫游戏工作室（Five Paws Studio），两个人，三只猫，一起做好玩的游戏。精选游戏、在线试玩和手机扫码，打开浏览器就能玩。">
   <title>小花的姐夫游戏工作室 · Five Paws Studio</title>
   <link rel="icon" href="./assets/cat.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/logo-web.png">
   <meta property="og:title" content="小花的姐夫游戏工作室 · Five Paws Studio">
   <meta property="og:description" content="两个人，三只猫，一起做好玩的游戏。打开浏览器，挑一款直接玩。">
-  <meta property="og:image" content="https://five-paws-iaa.github.io/five-paws-studio/assets/coast-day.webp">
-  <script>try { if (localStorage.getItem('five-paws-theme') === 'night') document.documentElement.dataset.theme = 'night'; } catch {}</script>
-  <link rel="stylesheet" href="./studio.css">
-  <script defer src="./studio.js"></script>
+  <meta property="og:image" content="https://five-paws-iaa.github.io/five-paws-studio/assets/studio-sunset.jpg">
+  <script>try { if (localStorage.getItem('five-paws-theme') === 'day') document.documentElement.dataset.theme = 'day'; } catch {}</script>
+  <link rel="stylesheet" href="./studio.css?v=0f525f8782">
+  <script defer src="./studio.js?v=b792053f2e"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="heart" viewBox="0 0 13 12">
-      <path fill="#17233d" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1Z"/>
-      <path fill="#ff5358" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1Z"/>
-      <path fill="#d5354c" d="M10 4h2v2h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9h2V8h1V7h1V6h1Z"/>
-      <path fill="#fff" d="M2 2h2v1H3v1H2Z"/>
+    <symbol id="paw" viewBox="0 0 54 50">
+      <g fill="currentColor">
+        <ellipse cx="7" cy="18" rx="5.3" ry="7.7" transform="rotate(-26 7 18)"/>
+        <ellipse cx="19" cy="9" rx="6" ry="8.5" transform="rotate(-12 19 9)"/>
+        <ellipse cx="35" cy="9" rx="6" ry="8.5" transform="rotate(12 35 9)"/>
+        <ellipse cx="47" cy="18" rx="5.3" ry="7.7" transform="rotate(26 47 18)"/>
+        <path d="M27 19C17 19 13 26 8 34 3 45 10 50 18 47Q27 43 36 47C44 50 51 45 46 34 41 26 37 19 27 19Z"/>
+      </g>
+      <path d="M15 34h9m-4.5-4.5v9" stroke="#101116" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="36" r="2.1" fill="#101116"/><circle cx="37" cy="31" r="2.1" fill="#101116"/>
     </symbol>
-    <symbol id="pad" viewBox="0 0 26 18">
-      <path fill="#17233d" d="M4 1h18v2h2v4h1v4h1v5h-2v1h-4v-1h-2v-2h-2v-1h-6v1H8v2H6v1H2v-1H0v-5h1V7h1V3h2Z"/>
-      <path fill="var(--pad, #fffaf0)" d="M5 3h16v2h1v3h1v4h1v3h-4v-2h-2v-2H8v2H6v2H2v-3h1V8h1V5h1Z"/>
-      <path fill="#17233d" d="M7 5h2v2h2v2H9v2H7V9H5V7h2Z"/>
-      <path fill="#fc534f" d="M18 5h3v3h-3Z"/>
-      <path fill="#3371cf" d="M14 8h3v3h-3Z"/>
+    <symbol id="stars" viewBox="0 0 24 24"><path fill="currentColor" d="M10 2C11.6 9 13 10 19 12 13 14 11.6 15 10 22 8.4 15 7 14 1 12 7 10 8.4 9 10 2ZM20 0C20.5 3 21 3.5 24 4 21 4.5 20.5 5 20 8 19.5 5 19 4.5 16 4 19 3.5 19.5 3 20 0Z"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24">
+      <path d="M7 5.5h10c3 0 4 3 5.3 10 1 5-2.5 5-4.9 2.2l-1.6-1.9H8.2l-1.6 1.9C4.2 20.5.7 20 1.7 15.5 3 8.5 4 5.5 7 5.5Z M5.4 11h4.4M7.6 8.8v4.4" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="15.2" cy="12" r="1.15" fill="currentColor"/><circle cx="18" cy="9.7" r="1.15" fill="currentColor"/>
     </symbol>
-    <symbol id="die" viewBox="0 0 20 20">
-      <path fill="currentColor" fill-rule="evenodd" d="M3 1h14v2h2v14h-2v2H3v-2H1V3h2Zm1 2v1H3v12h1v1h12v-1h1V4h-1V3Z"/>
-      <path fill="currentColor" d="M5 5h3v3H5Zm7 0h3v3h-3ZM8.5 8.5h3v3h-3ZM5 12h3v3H5Zm7 0h3v3h-3Z"/>
+    <symbol id="die" viewBox="0 0 24 24">
+      <g transform="rotate(-15 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      <g fill="currentColor"><circle cx="8" cy="8" r="1.25"/><circle cx="16" cy="16" r="1.25"/><circle cx="8" cy="16" r="1.25"/><circle cx="16" cy="8" r="1.25"/><circle cx="12" cy="12" r="1.25"/></g></g>
     </symbol>
     <symbol id="qr" viewBox="0 0 21 21">
       <path stroke="currentColor" stroke-width="2" fill="none" d="M2 2h6v6H2Zm11 0h6v6h-6ZM2 13h6v6H2Z"/>
@@ -41,14 +44,13 @@
       <path stroke="currentColor" stroke-width="2.4" fill="none" d="M4 16 16 4M5 4h11v11"/>
     </symbol>
     <symbol id="play" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1v14l12-7Z"/></symbol>
-    <symbol id="spark" viewBox="0 0 11 11"><path fill="currentColor" d="M5 0h1v3h1v1h1v1h3v1H8v1H7v1H6v3H5V8H4V7H3V6H0V5h3V4h1V3h1Z"/></symbol>
   </svg>
   <a href="#games" class="skip">跳到游戏作品</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Five Paws Studio 首页">
-        <img src="./assets/cat.svg" width="43" height="39" alt="">
-        <img src="./assets/logotype.svg" width="190" height="15" alt="FIVE PAWS STUDIO">
+      <a class="brand" href="#top" aria-label="小花的姐夫游戏工作室首页">
+        <svg aria-hidden="true"><use href="#paw"/></svg>
+        <span>小花的姐夫游戏工作室<small lang="en">FIVE PAWS STUDIO</small></span>
       </a>
       <nav id="nav" aria-label="主导航">
         <a href="#top" aria-current="location">首页</a>
@@ -56,17 +58,13 @@
         <a href="#about">关于我们</a>
       </nav>
       <div class="utilities">
-        <button id="theme" class="icon-button" aria-label="切换至夜晚" title="切换至夜晚" type="button" hidden>
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M9 2h5v2h-3v4h1v3h2v2h3v1h5v2h-1v2h-2v2h-3v2H8v-1H6v-2H4v-2H2V9h1V7h1V5h2V4h3Z"/>
-            <path fill="#ffdb52" d="M8 6h1v4h1v2h2v2h2v1h2v1h3v1h-2v2h-3v1H9v-1H7v-2H5v-2H4v-5h1V8h2V7h1Z"/>
-            <path fill="currentColor" d="M18 2h2v2h2v2h-2v2h-2V6h-2V4h2Z"/>
-          </svg>
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#ffdb52" d="M11 0h2v4h-2Zm0 20h2v4h-2ZM0 11h4v2H0Zm20 0h4v2h-4ZM3 3h3v3H3Zm15 0h3v3h-3ZM3 18h3v3H3Zm15 0h3v3h-3ZM9 6h6v1h2v2h1v6h-1v2h-2v1H9v-1H7v-2H6V9h1V7h2Z"/>
+        <button id="theme" class="icon-button" aria-label="切换至白天" type="button" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9.5 9.5 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
           </svg>
         </button>
-        <a class="taptap" href="https://www.taptap.cn/developer/562932" target="_blank" rel="noopener">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="taptap" aria-label="前往 TapTap 工作室主页" href="https://www.taptap.cn/developer/562932" target="_blank" rel="noopener">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
         <button id="menu" class="icon-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="导航菜单" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" d="M2 5h20M2 12h20M2 19h20"/></svg>
         </button>
@@ -75,60 +73,71 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="studio-name">
-      <div class="wrap">
-        <div class="welcome">
-          <div class="lives" aria-hidden="true">
-            <svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
-          </div>
-          <h1 id="studio-name"><img src="./assets/wordmark.svg" alt="小花的姐夫游戏工作室" width="442" height="184" fetchpriority="high"></h1>
-          <p>两个人，三只猫，一起做好玩的游戏。</p>
-          <div class="actions">
-            <a class="button" href="#games"><svg aria-hidden="true"><use href="#pad"/></svg>探索游戏</a>
-            <button class="button secondary" id="random" type="button" hidden><svg aria-hidden="true"><use href="#die"/></svg>随机一款</button>
-          </div>
+    <section class="hero" aria-labelledby="crew-title">
+      <div class="scene">
+        <img class="studio-art" src="./assets/studio-sunset.jpg" width="1344" height="756" fetchpriority="high" alt="夕阳照进海边工作室。两位戴眼镜的游戏创作者在电脑前说笑，一只黑猫探出头，橘白猫趴在键盘上，另一只黑猫坐在台灯旁。">
+        <div class="dust" aria-hidden="true"></div>
+        <button class="mascot scarf" type="button" aria-label="摸摸红围巾，让它推荐一款冒险游戏" aria-haspopup="dialog" hidden><span>红围巾</span></button>
+        <button class="mascot ginger" type="button" aria-label="摸摸小橘，让它推荐一款轻松游戏" aria-haspopup="dialog" hidden><span>小橘</span></button>
+        <button class="mascot violet" type="button" aria-label="摸摸紫项圈，让它推荐一款策略游戏" aria-haspopup="dialog" hidden><span>紫项圈</span></button>
+        <div class="cat-hint" aria-hidden="true">摸摸我！</div>
+      </div>
+      <div class="wrap lead">
+        <h1 id="crew-title">两个人<i>，</i><span>三只猫<svg class="paw-stamp" aria-hidden="true" viewBox="0 0 60 60">
+          <ellipse cx="9" cy="26" rx="6" ry="9" transform="rotate(-28 9 26)"/>
+          <ellipse cx="22" cy="13" rx="6.8" ry="10" transform="rotate(-10 22 13)"/>
+          <ellipse cx="39" cy="13" rx="6.5" ry="10" transform="rotate(12 39 13)"/>
+          <ellipse cx="51" cy="26" rx="6" ry="9" transform="rotate(28 51 26)"/>
+          <path d="M30 25C19 25 5 42 9 50S23 53 30 53 46 59 51 50 41 25 30 25Z"/>
+        </svg></span>
+        <svg class="underline" aria-hidden="true" viewBox="0 0 360 24"><path d="M2 19Q128 -8 338 7Q207 4 20 22L29 19ZM100 20Q209 6 358 14Q248 12 100 20Z"/></svg>
+        <svg class="twinkle" aria-hidden="true" viewBox="0 0 62 58" fill="none"><path d="M24 28Q40 28 41 8Q42 27 57 27Q42 29 41 47Q40 29 24 28Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M5 45Q14 45 15 34Q16 45 24 45Q15 46 15 56Q14 46 5 45Z" fill="currentColor"/></svg></h1>
+        <p>我们负责做游戏，猫咪负责踩键盘。</p>
+        <div class="actions">
+          <a class="button" href="#games"><svg aria-hidden="true"><use href="#pad"/></svg>探索游戏</a>
+          <button class="button secondary" type="button" id="random" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#die"/></svg>猫咪帮我选</button>
         </div>
       </div>
-      <span class="sparkles" aria-hidden="true">
-        <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
-      </span>
     </section>
 
     <section id="games" class="wrap" aria-labelledby="games-heading">
       <div class="section-head">
-        <h2 id="games-heading"><svg aria-hidden="true"><use href="#pad"/></svg>游戏作品</h2>
+        <h2 id="games-heading"><svg aria-hidden="true"><use href="#pad"/></svg>游戏作品 <span id="count"></span></h2>
         <div class="filters" role="group" aria-label="按玩法筛选" hidden>
           <button type="button" aria-pressed="true" data-filter="all">全部</button>
           <button type="button" aria-pressed="false" data-filter="action">动作</button>
           <button type="button" aria-pressed="false" data-filter="strategy">策略</button>
           <button type="button" aria-pressed="false" data-filter="survival">生存</button>
+          <button type="button" aria-pressed="false" data-filter="casual">休闲</button>
         </div>
+        <button id="previews" type="button" aria-pressed="false" hidden>实机预览<span aria-hidden="true"></span></button>
         <span id="result" class="sr-only" role="status"></span>
       </div>
       <!-- OpenGame 收录脚本会向此容器追加带试玩链接和二维码的静态 article。 -->
       <div class="trial-grid">
-        <article class="trial-card" data-opengame-id="ddaf0084-e1ae-4099-97e2-c10845262908" data-category="action">
-          <div class="trial-cover"><img src="./assets/promo-qinglian.jpg" alt="青莲逆天诀封面" width="960" height="540" loading="lazy" decoding="async"></div>
+        <article class="trial-card" data-opengame-id="02b6e27a-47e6-4e1f-b91b-95d3246656c7" data-reel="./reels/just-scooped-loft-3d.mp4" data-shot="./reels/just-scooped-loft-3d.jpg" data-category="casual">
+          <div class="trial-cover"><img src="./assets/promo-just-scooped.jpg" alt="我刚铲完！ · 暖阳公寓 3D封面" width="960" height="540" loading="lazy"></div>
           <div class="info">
-            <h3 id="qinglian-nitian-jue-title">青莲逆天诀</h3>
-            <p>踏入水墨仙境，御剑破开重围，闯过百关渡劫飞升。</p>
+            <h3 id="opengame-trial-just-scooped-loft-3d-title">我刚铲完！<span class="sr-only"> · </span><span class="edition">暖阳公寓 3D</span></h3>
+            <span class="genre">猫咪模拟</span>
+            <p>橘猫刚刚埋好了秘密。挖开猫砂，左右晃动铲子，把结团精准甩进桶里。</p>
           </div>
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/qinglian-nitian-jue/" aria-labelledby="qinglian-nitian-jue-play qinglian-nitian-jue-title">
-            <span class="trial-action" id="qinglian-nitian-jue-play">在线试玩</span>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/just-scooped-loft-3d/" aria-labelledby="opengame-trial-just-scooped-loft-3d-play opengame-trial-just-scooped-loft-3d-title">
+            <span class="trial-action" id="opengame-trial-just-scooped-loft-3d-play">在线试玩</span>
           </a>
           <details class="trial-qr">
-            <summary aria-label="青莲逆天诀 手机扫码" title="手机扫码">手机扫码</summary>
+            <summary aria-label="我刚铲完！ · 暖阳公寓 3D 手机扫码">手机扫码</summary>
             <div class="trial-qr-image">
-              <img src="./play-qr/qinglian-nitian-jue.png" width="1080" height="1080" loading="lazy" decoding="async" alt="青莲逆天诀在线试玩二维码">
+              <img src="./play-qr/just-scooped-loft-3d.png" width="1080" height="1080" loading="lazy" decoding="async" alt="我刚铲完！ · 暖阳公寓 3D在线试玩二维码">
             </div>
           </details>
-          <a class="store" href="https://www.taptap.cn/app/1161150" target="_blank" rel="noopener" aria-label="青莲逆天诀 TapTap 商店">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
         </article>
-        <article class="trial-card" data-opengame-id="zhenshilu-v1" data-category="action">
-          <div class="trial-cover"><img src="./assets/zhenshilu.webp" alt="镇邪录封面" width="960" height="540" loading="lazy" decoding="async"></div>
+        <article class="trial-card" data-opengame-id="zhenshilu-v1" data-reel="./reels/zhenshilu.mp4" data-shot="./reels/zhenshilu.jpg" data-category="action">
+          <div class="trial-cover"><img src="./assets/zhenshilu.webp" alt="镇邪录封面" width="960" height="540" loading="lazy"></div>
           <div class="info">
             <h3 id="zhenshilu-title">镇邪录</h3>
-            <p>夜探清末古村，抽取命签，带上灵宠破阵驱邪。</p>
+            <span class="genre">民俗志怪</span>
+            <p>夜探清末古村，抽取命签，携灵宠破阵驱邪。</p>
           </div>
           <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/zhenshilu/" aria-labelledby="zhenshilu-play zhenshilu-title">
             <span class="trial-action" id="zhenshilu-play">在线试玩</span>
@@ -141,10 +150,29 @@
           </details>
           <a class="store" href="https://www.taptap.cn/app/1162163" target="_blank" rel="noopener" aria-label="镇邪录 TapTap 商店">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
         </article>
-        <article class="trial-card" data-opengame-id="baizhan-v1" data-category="strategy">
-          <div class="trial-cover"><img src="./assets/baizhan.webp" alt="百战封面" width="960" height="540" loading="lazy" decoding="async"></div>
+        <article class="trial-card" data-opengame-id="ddaf0084-e1ae-4099-97e2-c10845262908" data-reel="./reels/qinglian-nitian-jue.mp4" data-shot="./reels/qinglian-nitian-jue.jpg" data-category="action">
+          <div class="trial-cover"><img src="./assets/promo-qinglian.jpg" alt="青莲逆天诀封面" width="960" height="540" loading="lazy"></div>
+          <div class="info">
+            <h3 id="qinglian-nitian-jue-title">青莲逆天诀</h3>
+            <span class="genre">修仙割草</span>
+            <p>御剑闯过百道关卡，在水墨仙境中渡劫飞升。</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/qinglian-nitian-jue/" aria-labelledby="qinglian-nitian-jue-play qinglian-nitian-jue-title">
+            <span class="trial-action" id="qinglian-nitian-jue-play">在线试玩</span>
+          </a>
+          <details class="trial-qr">
+            <summary aria-label="青莲逆天诀 手机扫码" title="手机扫码">手机扫码</summary>
+            <div class="trial-qr-image">
+              <img src="./play-qr/qinglian-nitian-jue.png" width="1080" height="1080" loading="lazy" decoding="async" alt="青莲逆天诀在线试玩二维码">
+            </div>
+          </details>
+          <a class="store" href="https://www.taptap.cn/app/1161150" target="_blank" rel="noopener" aria-label="青莲逆天诀 TapTap 商店">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </article>
+        <article class="trial-card" data-opengame-id="baizhan-v1" data-reel="./reels/baizhan.mp4" data-shot="./reels/baizhan.jpg" data-category="strategy">
+          <div class="trial-cover"><img src="./assets/baizhan.webp" alt="百战封面" width="960" height="540" loading="lazy"></div>
           <div class="info">
             <h3 id="baizhan-title">百战</h3>
+            <span class="genre">古代战争</span>
             <p>统率六大兵种，随时变阵，从函谷关打到赤壁。</p>
           </div>
           <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/baizhan/" aria-labelledby="baizhan-play baizhan-title">
@@ -158,11 +186,29 @@
           </details>
           <a class="store" href="https://www.taptap.cn/app/1162195" target="_blank" rel="noopener" aria-label="百战 TapTap 商店">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
         </article>
-        <article class="trial-card" data-opengame-id="doomsday-embers" data-category="survival">
-          <div class="trial-cover"><img src="./assets/promo-doomsday.jpg" alt="烬城撤离封面" width="960" height="540" loading="lazy" decoding="async"></div>
+        <article class="trial-card" data-opengame-id="d19c64aa-baf8-4c40-9dc5-be3156c0b1d0" data-reel="./reels/pond-post.mp4" data-shot="./reels/pond-post.jpg" data-category="casual">
+          <div class="trial-cover"><img src="./assets/promo-pond-post.png" alt="Pond Post封面" width="960" height="540" loading="lazy"></div>
+          <div class="info">
+            <h3 id="opengame-trial-pond-post-title">Pond Post</h3>
+            <span class="genre">路线解谜</span>
+            <p>每跳一步，身后的荷叶就沉入水底。规划好路线，把信送到粉莲上。</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/pond-post/" aria-labelledby="opengame-trial-pond-post-play opengame-trial-pond-post-title">
+            <span class="trial-action" id="opengame-trial-pond-post-play">在线试玩</span>
+          </a>
+          <details class="trial-qr">
+            <summary aria-label="Pond Post 手机扫码">手机扫码</summary>
+            <div class="trial-qr-image">
+              <img src="./play-qr/pond-post.png" width="1080" height="1080" loading="lazy" decoding="async" alt="Pond Post在线试玩二维码">
+            </div>
+          </details>
+        </article>
+        <article class="trial-card" data-opengame-id="doomsday-embers" data-reel="./reels/doomsday-embers.mp4" data-shot="./reels/doomsday-embers.jpg" data-category="survival">
+          <div class="trial-cover"><img src="./assets/promo-doomsday.jpg" alt="烬城撤离封面" width="960" height="540" loading="lazy"></div>
           <div class="info">
             <h3 id="doomsday-embers-title">烬城撤离</h3>
-            <p>背包快满了。再搜一栋废楼，还是趁天黑前撤离？</p>
+            <span class="genre">末日生存</span>
+            <p>背包快满了。再搜一栋楼，还是趁天黑撤离？</p>
           </div>
           <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/doomsday-embers/" aria-labelledby="doomsday-embers-play doomsday-embers-title">
             <span class="trial-action" id="doomsday-embers-play">在线试玩</span>
@@ -174,11 +220,29 @@
             </div>
           </details>
         </article>
-        <article class="trial-card" data-opengame-id="jingye-game" data-category="strategy">
-          <div class="trial-cover"><img src="./assets/promo-jingye.jpg" alt="荆夜：漫漫长夜封面" width="960" height="540" loading="lazy" decoding="async"></div>
+        <article class="trial-card" data-opengame-id="a64a40fb-8203-475e-a77f-2b5d56cf4635" data-reel="./reels/fuse-fin.mp4" data-shot="./reels/fuse-fin.jpg" data-category="action">
+          <div class="trial-cover"><img src="./assets/promo-fuse-fin.jpg" alt="一划就炸封面" width="960" height="540" loading="lazy"></div>
+          <div class="info">
+            <h3 id="opengame-trial-fuse-fin-title">一划就炸</h3>
+            <span class="genre">弹射连击</span>
+            <p>划动瞄准，松手穿敌。借墙反弹让伤害翻倍，一口气引爆整排水雷。</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/fuse-fin/" aria-labelledby="opengame-trial-fuse-fin-play opengame-trial-fuse-fin-title">
+            <span class="trial-action" id="opengame-trial-fuse-fin-play">在线试玩</span>
+          </a>
+          <details class="trial-qr">
+            <summary aria-label="一划就炸 手机扫码">手机扫码</summary>
+            <div class="trial-qr-image">
+              <img src="./play-qr/fuse-fin.png" width="1080" height="1080" loading="lazy" decoding="async" alt="一划就炸在线试玩二维码">
+            </div>
+          </details>
+        </article>
+        <article class="trial-card" data-opengame-id="jingye-game" data-reel="./reels/jingye-game.mp4" data-shot="./reels/jingye-game.jpg" data-category="strategy">
+          <div class="trial-cover"><img src="./assets/promo-jingye.jpg" alt="荆夜：漫漫长夜封面" width="960" height="540" loading="lazy"></div>
           <div class="info">
             <h3 id="jingye-game-title">荆夜：漫漫长夜</h3>
-            <p>提灯走进迷雾古堡。挑选装备，搭配技能，熬过漫漫长夜。</p>
+            <span class="genre">暗夜策略</span>
+            <p>提灯走进迷雾古堡，搭配装备，熬过漫漫长夜。</p>
           </div>
           <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/jingye-game/" aria-labelledby="jingye-game-play jingye-game-title">
             <span class="trial-action" id="jingye-game-play">在线试玩</span>
@@ -191,42 +255,15 @@
           </details>
           <a class="store" href="https://www.taptap.cn/app/1119808" target="_blank" rel="noopener" aria-label="荆夜：漫漫长夜 TapTap 商店">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
         </article>
-        <article class="trial-card" data-opengame-id="917c1bfc-b7a4-4fdf-a1be-43bdf8eea311">
-          <div class="trial-cover"><img src="./assets/promo-mojin-guimu.webp" alt="摸金诡墓封面" width="960" height="540" loading="lazy" decoding="async"></div>
-          <div class="info">
-            <h3 id="opengame-trial-mojin-guimu-title">摸金诡墓</h3>
-            <p>提灯走进百层地宫，破机关、鉴古物、斗墓兽。行囊将满，带宝撤离还是再下一层？</p>
-          </div>
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/mojin-guimu/" aria-labelledby="opengame-trial-mojin-guimu-play opengame-trial-mojin-guimu-title">
-            <span class="trial-action" id="opengame-trial-mojin-guimu-play">在线试玩 <span aria-hidden="true">↗</span></span>
-          </a>
-          <details class="trial-qr">
-            <summary aria-label="摸金诡墓 手机扫码">手机扫码</summary>
-            <div class="trial-qr-image">
-              <img src="./play-qr/mojin-guimu.png" width="1080" height="1080" loading="lazy" decoding="async" alt="摸金诡墓在线试玩二维码">
-            </div>
-          </details>
-        </article>
-        <article class="trial-card" data-opengame-id="7c2715e9-20e8-49d3-8bb0-5bc0cdba96e8">
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/shanghai-after-dark/" aria-labelledby="opengame-trial-shanghai-after-dark-play opengame-trial-shanghai-after-dark-title">
-            <h3 id="opengame-trial-shanghai-after-dark-title">Shanghai After Dark</h3>
-            <span class="trial-action" id="opengame-trial-shanghai-after-dark-play">在线试玩 <span aria-hidden="true">↗</span></span>
-          </a>
-          <details class="trial-qr">
-            <summary aria-label="Shanghai After Dark 手机扫码">手机扫码</summary>
-            <div class="trial-qr-image">
-              <img src="./play-qr/shanghai-after-dark.png" width="1080" height="1080" loading="lazy" decoding="async" alt="Shanghai After Dark在线试玩二维码">
-            </div>
-          </details>
-        </article>
-        <article class="trial-card" data-opengame-id="88104e01-b67f-4e29-86d0-9a2d4d3c2a0a" data-category="action">
-          <div class="trial-cover"><img src="./assets/promo-deep-strike.jpg" alt="镐破深脉封面" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        <article class="trial-card" data-opengame-id="88104e01-b67f-4e29-86d0-9a2d4d3c2a0a" data-reel="./reels/deep-strike.mp4" data-shot="./reels/deep-strike.jpg" data-category="action">
+          <div class="trial-cover"><img src="./assets/promo-deep-strike.jpg" alt="镐破深脉封面" width="1920" height="1080" loading="lazy"></div>
           <div class="info">
             <h3 id="opengame-trial-deep-strike-title">镐破深脉</h3>
+            <span class="genre">弹射挖矿</span>
             <p>借墙弹镐，点按俯冲，引爆矿脉。搭配符文挑战十二位守卫。</p>
           </div>
           <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/deep-strike/" aria-labelledby="opengame-trial-deep-strike-play opengame-trial-deep-strike-title">
-            <span class="trial-action" id="opengame-trial-deep-strike-play">在线试玩 <span aria-hidden="true">↗</span></span>
+            <span class="trial-action" id="opengame-trial-deep-strike-play">在线试玩</span>
           </a>
           <details class="trial-qr">
             <summary aria-label="镐破深脉 手机扫码" title="手机扫码">手机扫码</summary>
@@ -235,46 +272,49 @@
             </div>
           </details>
         </article>
-        <article class="trial-card" data-opengame-id="a64a40fb-8203-475e-a77f-2b5d56cf4635">
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/fuse-fin/" aria-labelledby="opengame-trial-fuse-fin-play opengame-trial-fuse-fin-title">
-            <h3 id="opengame-trial-fuse-fin-title">一划就炸</h3>
-            <span class="trial-action" id="opengame-trial-fuse-fin-play">在线试玩 <span aria-hidden="true">↗</span></span>
+        <article class="trial-card" data-opengame-id="917c1bfc-b7a4-4fdf-a1be-43bdf8eea311" data-reel="./reels/mojin-guimu.mp4" data-shot="./reels/mojin-guimu.jpg" data-category="survival">
+          <div class="trial-cover"><img src="./assets/promo-mojin-guimu.webp" alt="摸金诡墓封面" width="960" height="540" loading="lazy"></div>
+          <div class="info">
+            <h3 id="opengame-trial-mojin-guimu-title">摸金诡墓</h3>
+            <span class="genre">古墓探险</span>
+            <p>提灯踏入地宫，破机关、取墓印。带着古物撤离，还是再下一层？</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/mojin-guimu/" aria-labelledby="opengame-trial-mojin-guimu-play opengame-trial-mojin-guimu-title">
+            <span class="trial-action" id="opengame-trial-mojin-guimu-play">在线试玩</span>
           </a>
           <details class="trial-qr">
-            <summary aria-label="一划就炸 手机扫码">手机扫码</summary>
+            <summary aria-label="摸金诡墓 手机扫码">手机扫码</summary>
             <div class="trial-qr-image">
-              <img src="./play-qr/fuse-fin.png" width="1080" height="1080" loading="lazy" decoding="async" alt="一划就炸在线试玩二维码">
+              <img src="./play-qr/mojin-guimu.png" width="1080" height="1080" loading="lazy" decoding="async" alt="摸金诡墓在线试玩二维码">
             </div>
           </details>
         </article>
-        <article class="trial-card" data-opengame-id="d19c64aa-baf8-4c40-9dc5-be3156c0b1d0">
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/pond-post/" aria-labelledby="opengame-trial-pond-post-play opengame-trial-pond-post-title">
-            <h3 id="opengame-trial-pond-post-title">Pond Post</h3>
-            <span class="trial-action" id="opengame-trial-pond-post-play">在线试玩 <span aria-hidden="true">↗</span></span>
+        <article class="trial-card" data-opengame-id="7c2715e9-20e8-49d3-8bb0-5bc0cdba96e8" data-reel="./reels/shanghai-after-dark.mp4" data-shot="./reels/shanghai-after-dark.jpg" data-category="strategy">
+          <div class="trial-cover"><img src="./assets/promo-shanghai.png" alt="Shanghai After Dark封面" width="960" height="540" loading="lazy"></div>
+          <div class="info">
+            <h3 lang="en" id="opengame-trial-shanghai-after-dark-title">Shanghai After Dark</h3>
+            <span class="genre">悬疑推理</span>
+            <p>在夜上海的舞厅门前值守。对照水里的倒影，找出从未存在的那个人。</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/shanghai-after-dark/" aria-labelledby="opengame-trial-shanghai-after-dark-play opengame-trial-shanghai-after-dark-title">
+            <span class="trial-action" id="opengame-trial-shanghai-after-dark-play">在线试玩</span>
           </a>
           <details class="trial-qr">
-            <summary aria-label="Pond Post 手机扫码">手机扫码</summary>
+            <summary aria-label="Shanghai After Dark 手机扫码">手机扫码</summary>
             <div class="trial-qr-image">
-              <img src="./play-qr/pond-post.png" width="1080" height="1080" loading="lazy" decoding="async" alt="Pond Post在线试玩二维码">
+              <img src="./play-qr/shanghai-after-dark.png" width="1080" height="1080" loading="lazy" decoding="async" alt="Shanghai After Dark在线试玩二维码">
             </div>
           </details>
         </article>
-        <article class="trial-card" data-opengame-id="02b6e27a-47e6-4e1f-b91b-95d3246656c7">
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/just-scooped-loft-3d/" aria-labelledby="opengame-trial-just-scooped-loft-3d-play opengame-trial-just-scooped-loft-3d-title">
-            <h3 id="opengame-trial-just-scooped-loft-3d-title">我刚铲完！ · 暖阳公寓 3D</h3>
-            <span class="trial-action" id="opengame-trial-just-scooped-loft-3d-play">在线试玩 <span aria-hidden="true">↗</span></span>
-          </a>
-          <details class="trial-qr">
-            <summary aria-label="我刚铲完！ · 暖阳公寓 3D 手机扫码">手机扫码</summary>
-            <div class="trial-qr-image">
-              <img src="./play-qr/just-scooped-loft-3d.png" width="1080" height="1080" loading="lazy" decoding="async" alt="我刚铲完！ · 暖阳公寓 3D在线试玩二维码">
-            </div>
-          </details>
-        </article>
-        <article class="trial-card" data-opengame-id="86c4a609-d5eb-4a57-97c8-6bdbc3c312c4">
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/abyss-of-masks/" aria-labelledby="opengame-trial-abyss-of-masks-play opengame-trial-abyss-of-masks-title">
+        <article class="trial-card" data-opengame-id="86c4a609-d5eb-4a57-97c8-6bdbc3c312c4" data-reel="./reels/abyss-of-masks.mp4" data-shot="./reels/abyss-of-masks.jpg" data-category="action">
+          <div class="trial-cover"><img src="./assets/promo-abyss.jpg" alt="人格深渊封面" width="960" height="540" loading="lazy"></div>
+          <div class="info">
             <h3 id="opengame-trial-abyss-of-masks-title">人格深渊</h3>
-            <span class="trial-action" id="opengame-trial-abyss-of-masks-play">在线试玩 <span aria-hidden="true">↗</span></span>
+            <span class="genre">暗黑冒险</span>
+            <p>在灰雨城找回记忆，迎战借面人。站在镜子前，你会醒来还是深入深渊？</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/abyss-of-masks/" aria-labelledby="opengame-trial-abyss-of-masks-play opengame-trial-abyss-of-masks-title">
+            <span class="trial-action" id="opengame-trial-abyss-of-masks-play">在线试玩</span>
           </a>
           <details class="trial-qr">
             <summary aria-label="人格深渊 手机扫码">手机扫码</summary>
@@ -283,10 +323,15 @@
             </div>
           </details>
         </article>
-        <article class="trial-card" data-opengame-id="cbc2962a-cf2c-43a7-aca8-d6918705387d">
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/no-loans/" aria-labelledby="opengame-trial-no-loans-play opengame-trial-no-loans-title">
+        <article class="trial-card" data-opengame-id="cbc2962a-cf2c-43a7-aca8-d6918705387d" data-reel="./reels/no-loans.mp4" data-shot="./reels/no-loans.jpg" data-category="strategy">
+          <div class="trial-cover"><img src="./assets/promo-no-loans.png" alt="在吗？不借！封面" width="1280" height="720" loading="lazy"></div>
+          <div class="info">
             <h3 id="opengame-trial-no-loans-title">在吗？不借！</h3>
-            <span class="trial-action" id="opengame-trial-no-loans-play">在线试玩 <span aria-hidden="true">↗</span></span>
+            <span class="genre">话术卡牌</span>
+            <p>老同学又来借钱了。打出「已读不回」或「反向借钱」，守住五万年终奖。</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/no-loans/" aria-labelledby="opengame-trial-no-loans-play opengame-trial-no-loans-title">
+            <span class="trial-action" id="opengame-trial-no-loans-play">在线试玩</span>
           </a>
           <details class="trial-qr">
             <summary aria-label="在吗？不借！ 手机扫码">手机扫码</summary>
@@ -295,10 +340,15 @@
             </div>
           </details>
         </article>
-        <article class="trial-card" data-opengame-id="3c8f4562-f47e-4b1c-9a3a-e8449a8b9860">
-          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/one-more-set/" aria-labelledby="opengame-trial-one-more-set-play opengame-trial-one-more-set-title">
+        <article class="trial-card" data-opengame-id="3c8f4562-f47e-4b1c-9a3a-e8449a8b9860" data-reel="./reels/one-more-set.mp4" data-shot="./reels/one-more-set.jpg" data-category="casual">
+          <div class="trial-cover"><img src="./assets/promo-one-more-set.png" alt="One More Set!封面" width="1280" height="720" loading="lazy"></div>
+          <div class="info">
             <h3 id="opengame-trial-one-more-set-title">One More Set!</h3>
-            <span class="trial-action" id="opengame-trial-one-more-set-play">在线试玩 <span aria-hidden="true">↗</span></span>
+            <span class="genre">健身养成</span>
+            <p>先做俯卧撑，还是先喝蛋白粉？排好出牌顺序，在比赛前练出理想身材。</p>
+          </div>
+          <a class="trial-link" href="https://five-paws-iaa.github.io/five-paws-studio/games/one-more-set/" aria-labelledby="opengame-trial-one-more-set-play opengame-trial-one-more-set-title">
+            <span class="trial-action" id="opengame-trial-one-more-set-play">在线试玩</span>
           </a>
           <details class="trial-qr">
             <summary aria-label="One More Set! 手机扫码">手机扫码</summary>
@@ -312,13 +362,18 @@
 
     <section id="about" aria-labelledby="about-heading">
       <div class="wrap about-inner">
-        <img class="crest" src="./assets/logo-web.png" width="240" height="240" loading="lazy" alt="两个人和三只猫的 Five Paws Studio 徽章">
-        <div>
-          <h2 id="about-heading">关于我们 <svg aria-hidden="true"><use href="#heart"/></svg></h2>
-          <p>我们是小花的姐夫游戏工作室，也叫 Five Paws Studio。两个人负责做游戏，三只猫负责踩键盘。</p>
-          <p>我们喜欢把一个小小的选择做成一整局游戏。是临阵换个阵型，还是背着满包物资再往前走一步？玩过之后，欢迎写信告诉我们你的故事。</p>
-          <a class="email" href="mailto:zhj001x@foxmail.com">zhj001x@foxmail.com <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <div class="eyebrow" lang="en"><svg aria-hidden="true"><use href="#paw"/></svg>FIVE PAWS STUDIO</div>
+        <h2 id="about-heading">键盘上的合伙人</h2>
+        <p>我们是小花的姐夫游戏工作室。<br>两个人做游戏，三只猫轮流坐在最重要的位置。</p>
+        <div class="crew" role="group" aria-label="认识工作室成员" hidden>
+          <button type="button" aria-pressed="false"><i class="portrait duo-a" aria-hidden="true"></i>黄帽衫</button>
+          <button type="button" aria-pressed="false"><i class="portrait duo-b" aria-hidden="true"></i>红发夹</button>
+          <button type="button" aria-pressed="false"><i class="portrait scarf" aria-hidden="true"></i>红围巾</button>
+          <button type="button" aria-pressed="true"><i class="portrait ginger" aria-hidden="true"></i>小橘</button>
+          <button type="button" aria-pressed="false"><i class="portrait violet" aria-hidden="true"></i>紫项圈</button>
         </div>
+        <p id="voice" aria-live="polite">“我一躺下，你们就知道该存档了。”</p>
+        <a class="email" href="mailto:zhj001x@foxmail.com">zhj001x@foxmail.com <svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </section>
   </main>
@@ -338,6 +393,8 @@
     </button>
     <div class="detail-picture">
       <img alt="" width="960" height="540">
+      <svg class="wait-paw" aria-hidden="true"><use href="#paw"/></svg>
+      <video playsinline loop muted preload="none" controls hidden aria-label="游戏实录"></video>
       <button type="button" class="previous icon-button" aria-label="上一款">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" fill="none" d="M13 3l-7 7 7 7"/></svg>
       </button>
@@ -345,7 +402,13 @@
         <svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" fill="none" d="M7 3l7 7-7 7"/></svg>
       </button>
     </div>
+    <div class="media-choices" role="group" aria-label="切换游戏画面" hidden>
+      <button type="button" class="poster" aria-pressed="true">封面</button>
+      <button type="button" class="shot" aria-pressed="false">实机截图</button>
+      <button type="button" class="reel" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg>实机视频</button>
+    </div>
     <div class="detail-body">
+      <div id="picked" hidden><i class="portrait" aria-hidden="true"></i><span></span></div>
       <div aria-live="polite" aria-atomic="true">
         <h2 id="game-title"></h2>
         <p id="description"></p>
@@ -353,7 +416,7 @@
       <ul id="highlights"></ul>
       <div class="detail-actions">
         <a class="button" id="start"><svg aria-hidden="true"><use href="#play"/></svg>在线试玩</a>
-        <button id="scan" type="button" class="icon-button" aria-label="手机扫码" title="手机扫码"><svg aria-hidden="true"><use href="#qr"/></svg></button>
+        <button id="scan" aria-haspopup="dialog" type="button" class="icon-button" aria-label="手机扫码" title="手机扫码"><svg aria-hidden="true"><use href="#qr"/></svg></button>
         <a class="store" target="_blank" rel="noopener">TapTap <svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </div>

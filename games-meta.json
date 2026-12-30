@@ -10,7 +10,7 @@
       "slug": "qinglian-nitian-jue",
       "title": "青莲逆天诀",
       "subtitle": "东方水墨修仙 · 单手肉鸽割草",
-      "desc": "废柴外门弟子觉醒太古青莲系统，在手绘宣纸水墨长卷中单手御剑，百关十重仙域割草飞升、法宝洗炼与渡劫飞升。",
+      "desc": "从外门弟子开始，在水墨长卷中踏剑而行。洗炼法宝，修习神通，闯过十重仙域的百道关卡。",
       "cover": "./assets/promo-qinglian.jpg",
       "category": "action",
       "categoryLabel": "修仙割草",
@@ -22,9 +22,9 @@
     },
     "zhenshilu": {
       "slug": "zhenshilu",
-      "title": "镇尸录",
+      "title": "镇邪录",
       "subtitle": "清末茅山道术 · 命途牌组割草",
-      "desc": "融合民俗志怪、冥途掌柜牌组奇遇与单手割草生存。九图层手绘暗黑古村地图，四大职业携灵宠斩煞破局。",
+      "desc": "清末古村，百鬼夜行。向冥途掌柜抽取命签，搭配法器和灵宠，在一波波邪祟的围攻中活下来。",
       "cover": "./assets/zhenshilu.webp",
       "category": "action",
       "categoryLabel": "民俗志怪",
@@ -32,7 +32,7 @@
       "taptapUrl": "https://www.taptap.cn/app/1162163",
       "taptapLabel": "TapTap 商店",
       "accent": "#e07634",
-      "highlights": ["冥途牌组奇遇与天命四签", "10 大志怪主题 100 关", "四大道门职业与实机灵宠"]
+      "highlights": ["冥途牌组奇遇与天命四签", "10 大志怪主题 100 关", "四种职业与随行灵宠"]
     },
     "baizhan": {
       "slug": "baizhan",
@@ -87,6 +87,110 @@
       "status": "网页试玩",
       "accent": "#16a697",
       "highlights": ["12 个矿区，60 层矿道", "爆破与折射等符文组合", "每日矿脉与守卫连战"]
+    },
+    "mojin-guimu": {
+      "slug": "mojin-guimu",
+      "title": "摸金诡墓",
+      "desc": "提灯踏入地宫，破机关、取墓印。带着古物撤离，还是再下一层？",
+      "cover": "./assets/promo-mojin-guimu.webp",
+      "category": "survival",
+      "categoryLabel": "古墓探险",
+      "highlights": [
+        "循罗盘探索地宫",
+        "把握时机反击墓兽",
+        "带宝撤离或继续深入"
+      ]
+    },
+    "shanghai-after-dark": {
+      "slug": "shanghai-after-dark",
+      "title": "Shanghai After Dark",
+      "desc": "在夜上海的舞厅门前值守。对照水里的倒影，找出从未存在的那个人。",
+      "cover": "./assets/promo-shanghai.png",
+      "category": "strategy",
+      "categoryLabel": "悬疑推理",
+      "highlights": [
+        "四十夜的门卫生涯",
+        "观察来客与倒影",
+        "从信物拼出往事"
+      ]
+    },
+    "fuse-fin": {
+      "slug": "fuse-fin",
+      "title": "一划就炸",
+      "desc": "划动瞄准，松手穿敌。借墙反弹让伤害翻倍，一口气引爆整排水雷。",
+      "cover": "./assets/promo-fuse-fin.jpg",
+      "category": "action",
+      "categoryLabel": "弹射连击",
+      "highlights": [
+        "冲刺消弹",
+        "组合进化技能",
+        "挑战深海首领"
+      ]
+    },
+    "pond-post": {
+      "slug": "pond-post",
+      "title": "Pond Post",
+      "desc": "每跳一步，身后的荷叶就沉入水底。规划好路线，把信送到粉莲上。",
+      "cover": "./assets/promo-pond-post.png",
+      "category": "casual",
+      "categoryLabel": "路线解谜",
+      "highlights": [
+        "十二章共一百二十封信",
+        "蓄力跨过近叶",
+        "唤醒水中的卷芽"
+      ]
+    },
+    "just-scooped-loft-3d": {
+      "slug": "just-scooped-loft-3d",
+      "title": "我刚铲完！ · 暖阳公寓 3D",
+      "desc": "橘猫刚刚埋好了秘密。挖开猫砂，左右晃动铲子，把结团精准甩进桶里。",
+      "cover": "./assets/promo-just-scooped.jpg",
+      "category": "casual",
+      "categoryLabel": "猫咪模拟",
+      "highlights": [
+        "轻点浅铲，按住深挖",
+        "瞄准桶口投掷",
+        "升级铲具挑战巨团"
+      ]
+    },
+    "abyss-of-masks": {
+      "slug": "abyss-of-masks",
+      "title": "人格深渊",
+      "desc": "在灰雨城找回记忆，迎战借面人。站在镜子前，你会醒来还是深入深渊？",
+      "cover": "./assets/promo-abyss.jpg",
+      "category": "action",
+      "categoryLabel": "暗黑冒险",
+      "highlights": [
+        "十六种人格能力",
+        "组合记忆",
+        "在镜前决定去留"
+      ]
+    },
+    "no-loans": {
+      "slug": "no-loans",
+      "title": "在吗？不借！",
+      "desc": "老同学又来借钱了。打出「已读不回」或「反向借钱」，守住五万年终奖。",
+      "cover": "./assets/promo-no-loans.png",
+      "category": "strategy",
+      "categoryLabel": "话术卡牌",
+      "highlights": [
+        "七天借钱挑战",
+        "回合制出牌",
+        "兼顾心态与人缘"
+      ]
+    },
+    "one-more-set": {
+      "slug": "one-more-set",
+      "title": "One More Set!",
+      "desc": "先做俯卧撑，还是先喝蛋白粉？排好出牌顺序，在比赛前练出理想身材。",
+      "cover": "./assets/promo-one-more-set.png",
+      "category": "casual",
+      "categoryLabel": "健身养成",
+      "highlights": [
+        "十五天训练计划",
+        "组合训练牌",
+        "管理疲劳值"
+      ]
     }
   }
 }
